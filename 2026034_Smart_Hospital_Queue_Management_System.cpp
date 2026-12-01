@@ -27,13 +27,15 @@ int main(){
 switch(choice){
 case 1:
 cout<<"Please Enter Your Full Name:\n";
-cin>>name; 
+cin.ignore();
+getline(cin, name);
 cout<<"Please Enter Your Gender:\n";
 cin>>gender;
 cout<<"Please Enter Your Age:\n";
 cin>>age;
 cout<<"Please Enter What Issue You Are Facing:\n";
-cin>>issue;
+cin.ignore();
+getline(cin, issue);
  
 break;
 case 2:
