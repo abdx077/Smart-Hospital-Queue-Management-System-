@@ -130,8 +130,76 @@ else
 {
     cout << "Eye-related complaint detected. Please consult the Ophthalmology department." << endl;
 }
-  
+   } 
+else if (issue.find("bone") != string::npos ||
+         issue.find("bones") != string::npos ||
+         issue.find("joint") != string::npos ||
+         issue.find("joints") != string::npos ||
+         issue.find("fracture") != string::npos ||
+         issue.find("back pain") != string::npos ||
+         issue.find("knee") != string::npos ||
+         issue.find("leg pain") != string::npos ||
+         issue.find("arm pain") != string::npos ||
+         issue.find("muscle") != string::npos ||
+         issue.find("muscle pain") != string::npos ||
+         issue.find("sprain") != string::npos)
+{
+
+   if (issue.find("severe injury") != string::npos ||
+    issue.find("unable to walk") != string::npos ||
+    issue.find("broken bone") != string::npos ||
+    issue.find("open fracture") != string::npos ||
+    issue.find("deformity") != string::npos ||
+    issue.find("heavy bleeding") != string::npos ||
+    issue.find("serious accident") != string::npos ||
+    issue.find("severe swelling") != string::npos)
+{
+    cout << "!! EMERGENCY ALERT !!" << endl;
+    cout << "Potentially serious injury detected." << endl;
+    cout << "Please arrange immediate medical assessment." << endl;
 }
+else
+{
+    cout << "Orthopedic complaint detected. Please consult the Orthopedics department." << endl;
+}
+
+}
+else if (issue.find("skin") != string::npos ||
+         issue.find("rash") != string::npos ||
+         issue.find("itching") != string::npos ||
+         issue.find("itchy") != string::npos ||
+         issue.find("pimples") != string::npos ||
+         issue.find("acne") != string::npos ||
+         issue.find("allergy") != string::npos ||
+         issue.find("skin infection") != string::npos ||
+         issue.find("redness") != string::npos ||
+         issue.find("eczema") != string::npos ||
+         issue.find("boils") != string::npos ||
+         issue.find("hives") != string::npos)
+{
+  if (issue.find("severe allergic reaction") != string::npos ||
+    issue.find("face swelling") != string::npos ||
+    issue.find("throat swelling") != string::npos ||
+    issue.find("rapidly spreading rash") != string::npos ||
+    issue.find("skin burns") != string::npos ||
+    issue.find("chemical burn") != string::npos ||
+    issue.find("severe skin infection") != string::npos)
+{
+    cout << "!! EMERGENCY ALERT !!" << endl;
+    cout << "Potentially serious skin-related symptoms detected." << endl;
+    cout << "Please arrange immediate medical assessment." << endl;
+}
+else
+{
+    cout << "Skin-related complaint detected. Please consult the Dermatology department." << endl;
+}
+}
+
+
+
+
+
+
 
 
 
