@@ -47,7 +47,7 @@ for(int i=0;i<issue.length();i++){
 issue[i]=tolower(issue[i]);
 
 }
-cout<<"   !! Please Move To Next Counter To Get Your Token Number And Patient ID !! "<<endl;
+
 break;
 case 2:
 cout<<"Please Enter Your User ID And Password To Login\n";
@@ -104,6 +104,33 @@ else if (issue.find("tooth") != string::npos ||
     {
         cout << "Dental-related complaint detected. Please consult the Dentistry department." << endl;
     }
+}
+else if (issue.find("eye") != string::npos ||
+         issue.find("eyes") != string::npos ||
+         issue.find("vision") != string::npos ||
+         issue.find("blurry vision") != string::npos ||
+         issue.find("blurred") != string::npos ||
+         issue.find("eyesight") != string::npos ||
+         issue.find("blindness") != string::npos ||
+         issue.find("eye pain") != string::npos ||
+         issue.find("itchy eyes") != string::npos ||
+         issue.find("red eyes") != string::npos)
+{
+    if (issue.find("severe eye pain") != string::npos ||
+    issue.find("sudden vision loss") != string::npos ||
+    issue.find("suddenly blind") != string::npos ||
+    issue.find("chemical in eye") != string::npos ||
+    issue.find("eye injury") != string::npos ||
+    issue.find("flashes") != string::npos ||
+    issue.find("floaters") != string::npos)
+{
+    cout << "URGENT: Potentially serious eye symptoms detected. Please alert the receptionist for immediate clinical assessment." << endl;
+}
+else
+{
+    cout << "Eye-related complaint detected. Please consult the Ophthalmology department." << endl;
+}
+  
 }
 
 
