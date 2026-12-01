@@ -1,4 +1,5 @@
 #include <iostream>
+#include<string>
 using namespace std;
 
 int main(){
@@ -9,8 +10,8 @@ int main(){
     cout << "   Delivering advanced healthcare with a human touch.\n";
     cout << "=====================================================================\n";
 
-    int choice,age;
-    string name,gender,issue,AID,APassword,RPassword,DPassword,RID,DID;
+    int choice,age; 
+    string name,gender,AID,APassword,RPassword,DPassword,RID,DID,issue;
     cout<<"Please Select Particular Option According To Your Requirment :"<<endl;
 
     cout<<"1.Register As A New Patient\n";
@@ -41,7 +42,12 @@ cout<<"Name : "<<name<<endl;
 cout<<"Gender : "<<gender<<endl;
 cout<<"Age : "<<age<<endl;
 cout<<"Issue : "<<issue<<endl;
+for(int i=0;i<issue.length();i++){
 
+issue[i]=tolower(issue[i]);
+
+}
+cout<<"   !! Please Move To Next Counter To Get Your Token Number And Patient ID !! "<<endl;
 break;
 case 2:
 cout<<"Please Enter Your User ID And Password To Login\n";
@@ -69,6 +75,27 @@ break;
 
 
 }
+if  (issue.find("heart") != string::npos ||
+    issue.find("chest") != string::npos ||
+    issue.find("palpitations") != string::npos ||
+    issue.find("heartbeat") != string::npos ||
+    issue.find("cardiac") != string::npos ||
+    issue.find("chest tightness") != string::npos ||
+    issue.find("chest pressure") != string::npos ||
+    issue.find("heart racing") != string::npos ||
+    issue.find("heart pounding") != string::npos ||
+    issue.find("heart flutter") != string::npos) {
+    cout << "!! URGENT ALERT !! Heart/chest-related complaint detected. Please seek immediate medical assessment. Receptionist should prioritize urgent evaluation rather than routine queue placement." << endl;
+}
+else {
+    cout<<"Please Consult To Gernal Doctor For Your Issue"<<endl;
+}
+
+
+
+
+
+
 
 return 0;
 }
