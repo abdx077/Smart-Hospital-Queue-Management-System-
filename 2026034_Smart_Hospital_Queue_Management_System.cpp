@@ -36,7 +36,12 @@ cin>>age;
 cout<<"Please Enter What Issue You Are Facing:\n";
 cin.ignore();
 getline(cin, issue);
- 
+cout<<"========== PATIENT REGISTRATION DETAILS ==========\n"<<endl;
+cout<<"Name : "<<name<<endl;
+cout<<"Gender : "<<gender<<endl;
+cout<<"Age : "<<age<<endl;
+cout<<"Issue : "<<issue<<endl;
+
 break;
 case 2:
 cout<<"Please Enter Your User ID And Password To Login\n";
