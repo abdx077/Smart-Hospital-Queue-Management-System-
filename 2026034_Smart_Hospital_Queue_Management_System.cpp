@@ -87,13 +87,24 @@ if  (issue.find("heart") != string::npos ||
     issue.find("heart flutter") != string::npos) {
     cout << "!! URGENT ALERT !! Heart/chest-related complaint detected. Please seek immediate medical assessment. Receptionist should prioritize urgent evaluation rather than routine queue placement." << endl;
 }
-else {
-    cout<<"Please Consult To Gernal Doctor For Your Issue"<<endl;
+
+else if (issue.find("tooth") != string::npos ||
+         issue.find("teeth") != string::npos ||
+         issue.find("gum") != string::npos ||
+         issue.find("dental") != string::npos ||
+         issue.find("toothache") != string::npos)
+{
+    if (issue.find("extreme pain") != string::npos ||
+        issue.find("severe pain") != string::npos ||
+        issue.find("unbearable") != string::npos)
+    {
+        cout << "URGENT: Severe dental pain detected. Please alert the receptionist for priority dental assessment." << endl;
+    }
+    else
+    {
+        cout << "Dental-related complaint detected. Please consult the Dentistry department." << endl;
+    }
 }
-
-
-
-
 
 
 
