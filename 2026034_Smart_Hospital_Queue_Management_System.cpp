@@ -11,6 +11,21 @@ int main(){
     cout << "=====================================================================\n";
 
     int choice,age,departmentchoice;
+    int cardiologytoken = 0;
+int dentistrytoken = 0;
+int ophthalmologytoken = 0;
+int orthopedicstoken = 0;
+int dermatologytoken = 0;
+int enttoken = 0;
+int neurologytoken = 0;
+int gastroToken = 0;
+int urologytoken = 0;
+int psychiatrytoken = 0;
+int gynecologytoken = 0;
+int generalMedicinetoken = 0;
+
+int patienttoken;
+
     string name,gender,AID,APassword,RPassword,DPassword,RID,DID,issue; string recommendedDepartment = "";
    string correctRID = "Receptionist007"; string correctRPassword = "123xyz";
  bool  patientPending = false;
