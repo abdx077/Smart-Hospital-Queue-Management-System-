@@ -510,16 +510,103 @@ cout << "2. Change Department" << endl;
 
 cout << "Enter your choice: ";
 cin >> departmentchoice;
+while(departmentchoice < 1 || departmentchoice > 2)
+{
+    cout << "Invalid choice! Please enter a valid option (1 or 2): ";
+    cin >> departmentchoice;
+}
 switch(departmentchoice){
  case 1:
     confirmedDepartment = recommendedDepartment;
    
     break;
- case 2:
-    cout << "Enter the new department: ";
-    cin.ignore();
-    getline(cin, confirmedDepartment);
-    break;
+ 
+case 2:
+
+        cout << "\n========== SELECT NEW DEPARTMENT ==========" << endl;
+
+        cout << "1. Cardiology" << endl;
+        cout << "2. Dentistry" << endl;
+        cout << "3. Ophthalmology" << endl;
+        cout << "4. Orthopedics" << endl;
+        cout << "5. Dermatology" << endl;
+        cout << "6. ENT" << endl;
+        cout << "7. Neurology" << endl;
+        cout << "8. Gastroenterology" << endl;
+        cout << "9. Urology" << endl;
+        cout << "10. Psychiatry" << endl;
+        cout << "11. Gynecology" << endl;
+        cout << "12. General Medicine" << endl;
+
+        cout << "\nEnter Department Number: ";
+        cin >> departmentchoice;
+while(departmentchoice < 1 || departmentchoice > 12)
+        {
+            cout << "Invalid Department Choice! Please enter a valid department number: ";
+            cin >> departmentchoice;
+        }
+        switch(departmentchoice)
+        {
+            case 1:
+                confirmedDepartment = "Cardiology";
+                break;
+
+            case 2:
+                confirmedDepartment = "Dentistry";
+                break;
+
+            case 3:
+                confirmedDepartment = "Ophthalmology";
+                break;
+
+            case 4:
+                confirmedDepartment = "Orthopedics";
+                break;
+
+            case 5:
+                confirmedDepartment = "Dermatology";
+                break;
+
+            case 6:
+                confirmedDepartment = "ENT";
+                break;
+
+            case 7:
+                confirmedDepartment = "Neurology";
+                break;
+
+            case 8:
+                confirmedDepartment = "Gastroenterology";
+                break;
+
+            case 9:
+                confirmedDepartment = "Urology";
+                break;
+
+            case 10:
+                confirmedDepartment = "Psychiatry";
+                break;
+
+            case 11:
+                confirmedDepartment = "Gynecology";
+                break;
+
+            case 12:
+                confirmedDepartment = "General Medicine";
+                break;
+
+            default:
+                cout << "Invalid Department Choice!" << endl;
+                break;
+        }
+
+        if(departmentchoice >= 1 && departmentchoice <= 12)
+        {
+            cout << "\nDepartment Changed Successfully!" << endl;
+            cout << "Confirmed Department: "
+                 << confirmedDepartment << endl;
+        }
+        break;
 }
 }
 else
