@@ -1,6 +1,6 @@
 #include <iostream>
-#include<string>
 using namespace std;
+#include <string>
 
 int main(){
     //Main Menu of Hospital
@@ -11,7 +11,9 @@ int main(){
     cout << "=====================================================================\n";
 
     int choice,age; 
-    string name,gender,AID,APassword,RPassword,DPassword,RID,DID,issue;
+    string name,gender,AID,APassword,RPassword,DPassword,RID,DID,issue; string recommendedDepartment = "";
+    RPassword != "123xyz"; RID != "Receptionist007"; AID != "Admin007"; APassword != "admin123"; DID != "Doctor007"; DPassword != "doctor123";
+string confirmedDepartment = "";
     cout<<"Please Select Particular Option According To Your Requirment :"<<endl;
 
     cout<<"1.Register As A New Patient\n";
@@ -75,7 +77,7 @@ break;
 
 
 }
-if  (issue.find("heart") != string::npos ||
+if (issue.find("heart") != string::npos ||
     issue.find("chest") != string::npos ||
     issue.find("palpitations") != string::npos ||
     issue.find("heartbeat") != string::npos ||
@@ -84,8 +86,19 @@ if  (issue.find("heart") != string::npos ||
     issue.find("chest pressure") != string::npos ||
     issue.find("heart racing") != string::npos ||
     issue.find("heart pounding") != string::npos ||
-    issue.find("heart flutter") != string::npos) {
-    cout << "!! URGENT ALERT !! Heart/chest-related complaint detected. Please seek immediate medical assessment. Receptionist should prioritize urgent evaluation rather than routine queue placement." << endl;
+    issue.find("heart flutter") != string::npos)
+{
+    cout << "!! URGENT ALERT !! Heart/chest-related complaint detected. Please seek im...";
+}
+
+else if (issue.find("tooth") != string::npos ||
+         issue.find("teeth") != string::npos ||
+         issue.find("gum") != string::npos ||
+         issue.find("dental") != string::npos ||
+         issue.find("toothache") != string::npos)
+{
+    recommendedDepartment = "Cardiology";
+        cout << "!! URGENT ALERT !! Heart/chest-related complaint detected. Please seek immediate medical assessment. Receptionist should prioritize urgent evaluation rather than routine queue placement." << endl;
 }
 
 else if (issue.find("tooth") != string::npos ||
@@ -98,10 +111,12 @@ else if (issue.find("tooth") != string::npos ||
         issue.find("severe pain") != string::npos ||
         issue.find("unbearable") != string::npos)
     {
+          recommendedDepartment = "Dentistry";
         cout << "URGENT: Severe dental pain detected. Please alert the receptionist for priority dental assessment." << endl;
     }
     else
     {
+        recommendedDepartment = "Dentistry";
         cout << "Dental-related complaint detected. Please consult the Dentistry department." << endl;
     }
 }
@@ -124,10 +139,12 @@ else if (issue.find("eye") != string::npos ||
     issue.find("flashes") != string::npos ||
     issue.find("floaters") != string::npos)
 {
+    recommendedDepartment = "Ophthalmology";
     cout << "URGENT: Potentially serious eye symptoms detected. Please alert the receptionist for immediate clinical assessment." << endl;
 }
 else
 {
+    recommendedDepartment = "Ophthalmology";
     cout << "Eye-related complaint detected. Please consult the Ophthalmology department." << endl;
 }
    } 
@@ -155,12 +172,14 @@ else if (issue.find("bone") != string::npos ||
     issue.find("serious accident") != string::npos ||
     issue.find("severe swelling") != string::npos)
 {
+      recommendedDepartment = "Orthopedics";
     cout << "!! EMERGENCY ALERT !!" << endl;
     cout << "Potentially serious injury detected." << endl;
     cout << "Please arrange immediate medical assessment." << endl;
 }
 else
 {
+    recommendedDepartment = "Orthopedics";
     cout << "Orthopedic complaint detected. Please consult the Orthopedics department." << endl;
 }
 
@@ -185,13 +204,15 @@ else if (issue.find("skin") != string::npos ||
     issue.find("skin burns") != string::npos ||
     issue.find("chemical burn") != string::npos ||
     issue.find("severe skin infection") != string::npos)
-{
+{ 
+    recommendedDepartment = "Dermatology";
     cout << "!! EMERGENCY ALERT !!" << endl;
     cout << "Potentially serious skin-related symptoms detected." << endl;
     cout << "Please arrange immediate medical assessment." << endl;
 }
 else
 {
+    recommendedDepartment = "Dermatology";
     cout << "Skin-related complaint detected. Please consult the Dermatology department." << endl;
 }
 }
@@ -220,12 +241,14 @@ if (issue.find("difficulty breathing") != string::npos ||
     issue.find("foreign object stuck") != string::npos ||
     issue.find("severe ear bleeding") != string::npos)
 {
+     recommendedDepartment = "ENT";
     cout << "!! EMERGENCY ALERT !!" << endl;
     cout << "Potentially serious ENT symptoms detected." << endl;
     cout << "Please arrange immediate medical assessment." << endl;
 }
 else
 {
+    recommendedDepartment = "ENT";
     cout << "ENT-related complaint detected. Please consult the ENT department." << endl;
 }
 
@@ -252,12 +275,14 @@ else if (issue.find("migraine") != string::npos ||
         issue.find("sudden difficulty speaking") != string::npos ||
         issue.find("sudden vision loss") != string::npos)
     {
+        recommendedDepartment = "Neurology";
         cout << "!! EMERGENCY ALERT !!" << endl;
         cout << "Potentially serious neurological symptoms detected." << endl;
         cout << "Please arrange immediate medical assessment." << endl;
     }
     else
     {
+        recommendedDepartment = "Neurology";
         cout << "Neurology-related complaint detected." << endl;
         cout << "Please consult the Neurology department." << endl;
     }
@@ -287,12 +312,14 @@ else if (issue.find("acidity") != string::npos ||
     issue.find("swollen abdomen") != string::npos ||
     issue.find("abdominal bleeding") != string::npos)
 {
+    recommendedDepartment = "Gastroenterology";
     cout << "!! EMERGENCY ALERT !!" << endl;
     cout << "Potentially serious digestive symptoms detected." << endl;
     cout << "Please arrange immediate medical assessment." << endl;
 }
 else
 {
+    recommendedDepartment = "Gastroenterology";
     cout << "Digestive-related complaint detected. Please consult the Gastroenterology department." << endl;
 
 }
@@ -317,12 +344,14 @@ else if (issue.find("kidney stone") != string::npos ||
         issue.find("severe abdominal pain") != string::npos ||
         issue.find("blood clots in urine") != string::npos )
     {
+        recommendedDepartment = "Urology";
         cout << "!! EMERGENCY ALERT !!" << endl;
         cout << "Potentially serious urinary symptoms detected." << endl;
         cout << "Please arrange immediate medical assessment." << endl;
     }
     else
     {
+        recommendedDepartment = "Urology";
         cout << "Urology-related complaint detected." << endl;
         cout << "Please consult the Urology department." << endl;
     }
@@ -346,12 +375,14 @@ else if (issue.find("kidney stone") != string::npos ||
         issue.find("hearing voices telling me to hurt myself") != string::npos ||
         issue.find("severe mental distress") != string::npos)
     {
+        recommendedDepartment = "Psychiatry";
         cout << "!! URGENT MENTAL HEALTH ALERT !!" << endl;
         cout << "Patient may require immediate mental health support." << endl;
         cout << "Please arrange urgent professional assessment." << endl;
     }
     else
     {
+        recommendedDepartment = "Psychiatry";
         cout << "Mental health-related complaint detected." << endl;
         cout << "Please consult the Psychiatry department." << endl;
     }
@@ -375,12 +406,14 @@ else if (issue.find("kidney stone") != string::npos ||
         issue.find("severe bleeding during pregnancy") != string::npos ||
         issue.find("pregnancy with severe abdominal pain") != string::npos)
     {
+        recommendedDepartment = "Gynecology";
         cout << "!! EMERGENCY ALERT !!" << endl;
         cout << "Potentially serious gynecological symptoms detected." << endl;
         cout << "Please arrange immediate medical assessment." << endl;
     }
     else
     {
+        recommendedDepartment = "Gynecology";
         cout << "Gynecology-related complaint detected." << endl;
         cout << "Please consult the Gynecology department." << endl;
     }
@@ -410,12 +443,14 @@ else if (issue.find("kidney stone") != string::npos ||
         issue.find("confusion") != string::npos ||
         issue.find("severe headache") != string::npos)
     {
+        recommendedDepartment = "General Medicine";
         cout << "!! EMERGENCY ALERT !!" << endl;
         cout << "Potentially serious symptoms detected." << endl;
         cout << "Please arrange immediate medical assessment." << endl;
     }
     else
     {
+        recommendedDepartment = "General Medicine";
         cout << "General health complaint detected." << endl;
         cout << "Please consult the General Medicine department." << endl;
     }
@@ -426,9 +461,32 @@ else
     cout << "Please refer the patient for manual assessment." << endl;
 }
 
+cout<<endl;
+cout<<"Recommended Department: "<<recommendedDepartment<<endl;
 
+cout << "\n--- Receptionist Login ---" << endl;
 
+cout << "Please Enter Your User ID And Password To Login" << endl;
 
+cout << "Please Enter Your ID: ";
+cin >> RID;
+
+while(RID != RID)
+{
+    cout << "Invalid ID. Please enter your ID again: ";
+    cin >> RID;
+}
+
+cout << "Please Enter Your Password: ";
+cin >> RPassword;
+
+while(RPassword != RPassword )
+{
+    cout << "Invalid Password. Please enter your password again: ";
+    cin >> RPassword;
+}
+
+cout << "\nLogin Successful!" << endl;
 
 
 
