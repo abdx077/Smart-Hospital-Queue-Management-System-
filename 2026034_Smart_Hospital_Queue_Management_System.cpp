@@ -142,6 +142,7 @@ else if (issue.find("bone") != string::npos ||
          issue.find("arm pain") != string::npos ||
          issue.find("muscle") != string::npos ||
          issue.find("muscle pain") != string::npos ||
+         issue.find("spasms") !=string::npos ||
          issue.find("sprain") != string::npos)
 {
 
@@ -194,6 +195,7 @@ else
     cout << "Skin-related complaint detected. Please consult the Dermatology department." << endl;
 } 
 }
+
 else if (issue.find("earache") != string::npos ||
          issue.find("ear pain") != string::npos ||
          issue.find("ear infection") != string::npos ||
@@ -292,12 +294,71 @@ else if (issue.find("acidity") != string::npos ||
 else
 {
     cout << "Digestive-related complaint detected. Please consult the Gastroenterology department." << endl;
+
+}
+}
+else if (issue.find("kidney stone") != string::npos ||
+         issue.find("kidney pain") != string::npos ||
+         issue.find("urine problem") != string::npos ||
+         issue.find("urination problem") != string::npos ||
+         issue.find("burning urination") != string::npos ||
+         issue.find("frequent urination") != string::npos ||
+         issue.find("blood in urine") != string::npos ||
+         issue.find("bladder pain") != string::npos ||
+         issue.find("urinary infection") != string::npos ||
+         issue.find("difficulty urinating") != string::npos ||
+         issue.find("unable to urinate") != string::npos ||
+         issue.find("severe kidney pain") != string::npos)
+{
+    if (issue.find("unable to urinate") != string::npos ||
+        issue.find("severe kidney pain") != string::npos ||
+        issue.find("heavy blood in urine") != string::npos ||
+        issue.find("high fever with chills") != string::npos ||     
+        issue.find("severe abdominal pain") != string::npos ||
+        issue.find("blood clots in urine") != string::npos )
+    {
+        cout << "!! EMERGENCY ALERT !!" << endl;
+        cout << "Potentially serious urinary symptoms detected." << endl;
+        cout << "Please arrange immediate medical assessment." << endl;
+    }
+    else
+    {
+        cout << "Urology-related complaint detected." << endl;
+        cout << "Please consult the Urology department." << endl;
+    }
+}
+    else if (issue.find("anxiety") != string::npos ||
+         issue.find("depression") != string::npos ||
+         issue.find("stress") != string::npos ||
+         issue.find("panic attack") != string::npos ||
+         issue.find("sleep problem") != string::npos ||
+         issue.find("insomnia") != string::npos ||
+         issue.find("mood swings") != string::npos ||
+         issue.find("excessive fear") != string::npos ||
+         issue.find("emotional distress") != string::npos ||
+         issue.find("mental health problem") != string::npos ||
+         issue.find("hallucinations") != string::npos ||
+         issue.find("suicidal thoughts") != string::npos ||
+         issue.find("self harm") != string::npos)
+{
+    if (issue.find("suicidal thoughts") != string::npos ||
+        issue.find("self harm") != string::npos ||
+        issue.find("hearing voices telling me to hurt myself") != string::npos ||
+        issue.find("severe mental distress") != string::npos)
+    {
+        cout << "!! URGENT MENTAL HEALTH ALERT !!" << endl;
+        cout << "Patient may require immediate mental health support." << endl;
+        cout << "Please arrange urgent professional assessment." << endl;
+    }
+    else
+    {
+        cout << "Mental health-related complaint detected." << endl;
+        cout << "Please consult the Psychiatry department." << endl;
+    }
 }
 
 
 
-
-}
 
 
 
