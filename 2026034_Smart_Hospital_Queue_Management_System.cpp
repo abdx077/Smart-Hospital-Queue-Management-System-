@@ -10,24 +10,29 @@ int main(){
     cout << "   Delivering advanced healthcare with a human touch.\n";
     cout << "=====================================================================\n";
 
-    int choice,age,departmentchoice;
-    int cardiologytoken = 0;
+    int choice,age,departmentchoice;int waitingPatients;int cardiologytoken = 0;
 int dentistrytoken = 0;
-int ophthalmologytoken = 0;
+int ophthalmologytoken = 0;       int patientcounter = 1000;
+int visitcounter = 1000;
 int orthopedicstoken = 0;
 int dermatologytoken = 0;
 int enttoken = 0;
 int neurologytoken = 0;
-int gastroToken = 0;
+int gastroenterologytoken = 0;
 int urologytoken = 0;
 int psychiatrytoken = 0;
 int gynecologytoken = 0;
-int generalMedicinetoken = 0;
+int generalmedicinetoken = 0;
 
-int patienttoken;
+int patienttoken = 0;
+int estimatedWaitingTime;
+int averageConsultationTime = 15;
+int waitingpatients;
 
-    string name,gender,AID,APassword,RPassword,DPassword,RID,DID,issue; string recommendedDepartment = "";
-   string correctRID = "Receptionist007"; string correctRPassword = "123xyz";
+
+string patientid;
+string visitid;    string name,gender,AID,APassword,RPassword,DPassword,RID,DID,issue; string recommendedDepartment = "";
+   string correctRID = "123007"; string correctRPassword = "123xyz";
  bool  patientPending = false;
 string confirmedDepartment = "";
     cout<<"Please Select Particular Option According To Your Requirment :"<<endl;
@@ -66,6 +71,8 @@ for(int i=0;i<issue.length();i++){
 issue[i]=tolower(issue[i]);
 
 }
+
+
 
 break;
 case 2:
@@ -480,7 +487,7 @@ else
 
 cout<<endl;
 
-cout<<"Dear "<<name<<"Your Information Has Been Successfully Registered In Our System,Wait We Are generating Your Your Token"<<endl;
+cout<<"Dear   "<<name<<"Your Information Has Been Successfully Registered In Our System,Wait We Are generating  Your Token"<<endl;
 
 
 cout<<"Recommended Department: "<<recommendedDepartment<<endl;
@@ -510,12 +517,12 @@ if (RID == correctRID && RPassword == correctRPassword)
 {
     if(patientPending == true)
 {
+    cout<<"----- Patient Details -------"<<endl;
     cout << "Patient Name: " << name << endl;
     cout << "Patient Age: " << age << endl;
     cout << "Patient Gender: " << gender << endl;
     cout << "Patient Issue: " << issue << endl;
-    cout << "Recommended Department: "
-         << recommendedDepartment << endl;
+    cout << "Recommended Department: "<< recommendedDepartment << endl;
 
 
 cout << "\n========== DEPARTMENT REVIEW ==========" << endl;
@@ -620,6 +627,66 @@ while(departmentchoice < 1 || departmentchoice > 12)
             cout << "\nDepartment Changed Successfully!" << endl;
             cout << "Confirmed Department: "
                  << confirmedDepartment << endl;
+if(confirmedDepartment == "Cardiology")
+{
+    cardiologytoken++;
+    patienttoken = cardiologytoken;
+}
+else if(confirmedDepartment == "Dentistry")
+{
+    dentistrytoken++;
+    patienttoken = dentistrytoken;
+}
+else if(confirmedDepartment == "Ophthalmology")
+{
+    ophthalmologytoken++;
+    patienttoken = ophthalmologytoken;
+}
+else if(confirmedDepartment == "Orthopedics")
+{
+    orthopedicstoken++;
+    patienttoken = orthopedicstoken;
+}
+else if(confirmedDepartment == "Dermatology")
+{
+    dermatologytoken++;
+    patienttoken = dermatologytoken;
+}
+else if(confirmedDepartment == "ENT")
+{
+    enttoken++;
+    patienttoken = enttoken;
+}
+else if(confirmedDepartment == "Neurology")
+{
+    neurologytoken++;
+    patienttoken = neurologytoken;
+}
+else if(confirmedDepartment == "Gastroenterology")
+{
+    gastroenterologytoken++;
+    patienttoken = gastroenterologytoken;
+}
+else if(confirmedDepartment == "Urology")
+{
+    urologytoken++;
+    patienttoken = urologytoken;
+}
+else if(confirmedDepartment == "Psychiatry")
+{
+    psychiatrytoken++;
+    patienttoken = psychiatrytoken;
+}
+else if(confirmedDepartment == "Gynecology")
+{
+    gynecologytoken++;
+    patienttoken = gynecologytoken;
+}
+else if(confirmedDepartment == "General Medicine")
+{
+    generalmedicinetoken++;
+    patienttoken = generalmedicinetoken;
+}
         }
         break;
 }
@@ -628,10 +695,18 @@ else
 {
     cout << "No pending patient found." << endl;
 }
+patientcounter++;
+visitcounter++;
 
-
-
+patientid = "P" + to_string(patientcounter);
+visitid = "V" + to_string(visitcounter);
 }
+cout << "\n========== PATIENT TOKEN ==========" << endl;
+cout << "Patient ID: " << patientid << endl;
+cout << "Visit ID: " << visitid << endl;
+cout << "Department: " << confirmedDepartment << endl;
+cout << "Your Token Number: " << patienttoken << endl;
+
 
 
 return 0;
