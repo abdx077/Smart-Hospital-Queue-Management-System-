@@ -226,6 +226,7 @@ else
 {
     cout << "ENT-related complaint detected. Please consult the ENT department." << endl;
 }
+
 }
 else if (issue.find("migraine") != string::npos ||
          issue.find("numbness") != string::npos ||
