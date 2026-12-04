@@ -12,7 +12,8 @@ int main(){
 
     int choice,age; 
     string name,gender,AID,APassword,RPassword,DPassword,RID,DID,issue; string recommendedDepartment = "";
-    RPassword != "123xyz"; RID != "Receptionist007"; AID != "Admin007"; APassword != "admin123"; DID != "Doctor007"; DPassword != "doctor123";
+   string correctRID = "Receptionist007"; string correctRPassword = "123xyz";
+ bool  patientPending = false;
 string confirmedDepartment = "";
     cout<<"Please Select Particular Option According To Your Requirment :"<<endl;
 
@@ -39,11 +40,12 @@ cin>>age;
 cout<<"Please Enter What Issue You Are Facing:\n";
 cin.ignore();
 getline(cin, issue);
-cout<<"========== PATIENT REGISTRATION DETAILS ==========\n"<<endl;
+cout<<"========== YOUR REGISTRATION DETAILS ==========\n"<<endl;
 cout<<"Name : "<<name<<endl;
 cout<<"Gender : "<<gender<<endl;
 cout<<"Age : "<<age<<endl;
 cout<<"Issue : "<<issue<<endl;
+patientPending = true;
 for(int i=0;i<issue.length();i++){
 
 issue[i]=tolower(issue[i]);
@@ -462,6 +464,10 @@ else
 }
 
 cout<<endl;
+
+cout<<"Dear "<<name<<"Your Information Has Been Successfully Registered In Our System,Wait We Are generating Your Your Token"<<endl;
+
+
 cout<<"Recommended Department: "<<recommendedDepartment<<endl;
 
 cout << "\n--- Receptionist Login ---" << endl;
@@ -471,7 +477,7 @@ cout << "Please Enter Your User ID And Password To Login" << endl;
 cout << "Please Enter Your ID: ";
 cin >> RID;
 
-while(RID != RID)
+while(RID != correctRID)
 {
     cout << "Invalid ID. Please enter your ID again: ";
     cin >> RID;
@@ -480,15 +486,50 @@ while(RID != RID)
 cout << "Please Enter Your Password: ";
 cin >> RPassword;
 
-while(RPassword != RPassword )
+while(RPassword != correctRPassword)
 {
     cout << "Invalid Password. Please enter your password again: ";
     cin >> RPassword;
 }
+if (RID == correctRID && RPassword == correctRPassword) 
+{
+    if(patientPending == true)
+{
+    cout << "Patient Name: " << name << endl;
+    cout << "Patient Age: " << age << endl;
+    cout << "Patient Gender: " << gender << endl;
+    cout << "Patient Issue: " << issue << endl;
+    cout << "Recommended Department: "
+         << recommendedDepartment << endl;
 
-cout << "\nLogin Successful!" << endl;
+
+cout << "\n========== DEPARTMENT REVIEW ==========" << endl;
+
+cout << "1. Confirm Recommended Department" << endl;
+cout << "2. Change Department" << endl;
+
+cout << "Enter your choice: ";
+cin >> departmentChoice;
+switch(departmentChoice){
+ case 1:
+    confirmedDepartment = recommendedDepartment;
+   
+    break;
+ case 2:
+    cout << "Enter the new department: ";
+    cin.ignore();
+    getline(cin, confirmedDepartment);
+    break;
+}
+}
+else
+{
+    cout << "No pending patient found." << endl;
+}
 
 
+
+}
 
 
 return 0;
