@@ -193,7 +193,7 @@ else if (issue.find("skin") != string::npos ||
 else
 {
     cout << "Skin-related complaint detected. Please consult the Dermatology department." << endl;
-} 
+}
 }
 
 else if (issue.find("earache") != string::npos ||
