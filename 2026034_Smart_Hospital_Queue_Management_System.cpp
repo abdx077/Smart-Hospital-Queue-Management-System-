@@ -356,6 +356,77 @@ else if (issue.find("kidney stone") != string::npos ||
         cout << "Please consult the Psychiatry department." << endl;
     }
 }
+    else if (issue.find("menstrual pain") != string::npos ||
+         issue.find("period pain") != string::npos ||
+         issue.find("irregular periods") != string::npos ||
+         issue.find("missed periods") != string::npos ||
+         issue.find("heavy menstrual bleeding") != string::npos ||
+         issue.find("vaginal infection") != string::npos ||
+         issue.find("pelvic pain") != string::npos ||
+         issue.find("ovarian cyst") != string::npos ||
+         issue.find("menopause") != string::npos ||
+         issue.find("pregnancy-related problem") != string::npos ||
+         issue.find("abnormal vaginal discharge") != string::npos ||
+         issue.find("vaginal bleeding") != string::npos)
+{
+    if (issue.find("heavy menstrual bleeding") != string::npos ||
+        issue.find("severe pelvic pain") != string::npos ||
+        issue.find("heavy vaginal bleeding") != string::npos ||
+        issue.find("severe bleeding during pregnancy") != string::npos ||
+        issue.find("pregnancy with severe abdominal pain") != string::npos)
+    {
+        cout << "!! EMERGENCY ALERT !!" << endl;
+        cout << "Potentially serious gynecological symptoms detected." << endl;
+        cout << "Please arrange immediate medical assessment." << endl;
+    }
+    else
+    {
+        cout << "Gynecology-related complaint detected." << endl;
+        cout << "Please consult the Gynecology department." << endl;
+    }
+}
+    else if (issue.find("fever") != string::npos ||
+         issue.find("flu") != string::npos ||
+         issue.find("cough") != string::npos ||
+         issue.find("cold") != string::npos ||
+         issue.find("headache") != string::npos ||
+         issue.find("body pain") != string::npos ||
+         issue.find("weakness") != string::npos ||
+         issue.find("vomiting") != string::npos ||
+         issue.find("diarrhea") != string::npos ||
+         issue.find("stomach pain") != string::npos ||
+         issue.find("nausea") != string::npos ||
+         issue.find("infection") != string::npos ||
+         issue.find("dizziness") != string::npos ||
+         issue.find("fatigue") != string::npos)
+{
+    if (issue.find("unconscious") != string::npos ||
+        issue.find("difficulty breathing") != string::npos ||
+        issue.find("severe chest pain") != string::npos ||
+        issue.find("seizure") != string::npos ||
+        issue.find("stroke symptoms") != string::npos ||
+        issue.find("severe bleeding") != string::npos ||
+        issue.find("severe dehydration") != string::npos ||
+        issue.find("confusion") != string::npos ||
+        issue.find("severe headache") != string::npos)
+    {
+        cout << "!! EMERGENCY ALERT !!" << endl;
+        cout << "Potentially serious symptoms detected." << endl;
+        cout << "Please arrange immediate medical assessment." << endl;
+    }
+    else
+    {
+        cout << "General health complaint detected." << endl;
+        cout << "Please consult the General Medicine department." << endl;
+    }
+}
+else
+{
+    cout << "Unable to identify the appropriate department." << endl;
+    cout << "Please refer the patient for manual assessment." << endl;
+}
+
+
 
 
 
