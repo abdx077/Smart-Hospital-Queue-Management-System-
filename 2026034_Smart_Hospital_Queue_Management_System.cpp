@@ -10,7 +10,7 @@ int main(){
     cout << "   Delivering advanced healthcare with a human touch.\n";
     cout << "=====================================================================\n";
 
-    int choice,age; 
+    int choice,age,departmentchoice;
     string name,gender,AID,APassword,RPassword,DPassword,RID,DID,issue; string recommendedDepartment = "";
    string correctRID = "Receptionist007"; string correctRPassword = "123xyz";
  bool  patientPending = false;
@@ -509,8 +509,8 @@ cout << "1. Confirm Recommended Department" << endl;
 cout << "2. Change Department" << endl;
 
 cout << "Enter your choice: ";
-cin >> departmentChoice;
-switch(departmentChoice){
+cin >> departmentchoice;
+switch(departmentchoice){
  case 1:
     confirmedDepartment = recommendedDepartment;
    
