@@ -208,12 +208,12 @@ else if (issue.find("earache") != string::npos ||
          issue.find("sinus") != string::npos ||
          issue.find("nasal congestion") != string::npos ||
          issue.find("hoarse voice") != string::npos)
-
+{
 if (issue.find("difficulty breathing") != string::npos ||
     issue.find("difficulty swallowing") != string::npos ||
     issue.find("severe throat swelling") != string::npos ||
     issue.find("heavy nose bleeding") != string::npos ||
-    issue.find("uncontrolled nosebleed") != string::npos ||
+    issue.find("uncontrolled nosebleed") != string::npos||
     issue.find("sudden hearing loss") != string::npos ||
     issue.find("foreign object stuck") != string::npos ||
     issue.find("severe ear bleeding") != string::npos)
@@ -226,65 +226,87 @@ else
 {
     cout << "ENT-related complaint detected. Please consult the ENT department." << endl;
 }
-else if (issue.find("fever") != string::npos ||
-         issue.find("flu") != string::npos ||
-         issue.find("cough") != string::npos ||
-         issue.find("cold") != string::npos ||
-         issue.find("headache") != string::npos ||
-         issue.find("body pain") != string::npos ||
-         issue.find("weakness") != string::npos ||
-         issue.find("vomiting") != string::npos ||
-         issue.find("diarrhea") != string::npos ||
-         issue.find("stomach pain") != string::npos ||
-         issue.find("nausea") != string::npos ||
-         issue.find("infection") != string::npos ||
-         issue.find("dizziness") != string::npos ||
-         issue.find("fatigue") != string::npos)
+}
+else if (issue.find("migraine") != string::npos ||
+         issue.find("numbness") != string::npos ||
+         issue.find("tingling") != string::npos ||
+         issue.find("nerve pain") != string::npos ||
+         issue.find("tremor") != string::npos ||
+         issue.find("memory loss") != string::npos ||
+         issue.find("balance problem") != string::npos ||
+         issue.find("neurological problem") != string::npos ||
+         issue.find("sudden weakness on one side") != string::npos ||
+         issue.find("sudden confusion") != string::npos ||
+         issue.find("seizure") != string::npos ||
+         issue.find("sudden loss of balance") != string::npos ||
+         issue.find("sudden difficulty speaking") != string::npos ||
+         issue.find("sudden vision loss") != string::npos)
 {
-    if (issue.find("unconscious") != string::npos ||
-    issue.find("difficulty breathing") != string::npos ||
-    issue.find("severe chest pain") != string::npos ||
-    issue.find("seizure" ) != string::npos ||
-    issue.find("stroke symptoms ") != string::npos ||
-    issue.find("severe bleeding") != string::npos ||
+    if (issue.find("sudden weakness on one side") != string::npos ||
+        issue.find("sudden confusion") != string::npos ||
+        issue.find("seizure") != string::npos ||
+        issue.find("sudden loss of balance") != string::npos ||
+        issue.find("sudden difficulty speaking") != string::npos ||
+        issue.find("sudden vision loss") != string::npos)
+    {
+        cout << "!! EMERGENCY ALERT !!" << endl;
+        cout << "Potentially serious neurological symptoms detected." << endl;
+        cout << "Please arrange immediate medical assessment." << endl;
+    }
+    else
+    {
+        cout << "Neurology-related complaint detected." << endl;
+        cout << "Please consult the Neurology department." << endl;
+    }
+
+
+}
+else if (issue.find("acidity") != string::npos ||
+         issue.find("heartburn") != string::npos ||
+         issue.find("indigestion") != string::npos ||
+         issue.find("constipation") != string::npos ||
+         issue.find("diarrhea") != string::npos ||
+         issue.find("abdominal pain") != string::npos ||
+         issue.find("stomach cramps") != string::npos ||
+         issue.find("bloating") != string::npos ||
+         issue.find("gastric problem") != string::npos ||
+         issue.find("acid reflux") != string::npos ||
+         issue.find("digestive problem") != string::npos ||
+         issue.find("ulcer") != string::npos)
+{
+   if (issue.find("vomiting blood") != string::npos ||
+    issue.find("blood in stool") != string::npos ||
+    issue.find("black stool") != string::npos ||
+    issue.find("severe abdominal pain") != string::npos ||
+    issue.find("severe stomach pain") != string::npos ||
+    issue.find("vomiting continuously") != string::npos ||
     issue.find("severe dehydration") != string::npos ||
-    issue.find("confusion") != string::npos)
+    issue.find("swollen abdomen") != string::npos ||
+    issue.find("abdominal bleeding") != string::npos)
 {
     cout << "!! EMERGENCY ALERT !!" << endl;
-    cout << "Potentially life-threatening symptoms reported." << endl;
-    cout << "Please arrange immediate emergency medical assessment." << endl;
+    cout << "Potentially serious digestive symptoms detected." << endl;
+    cout << "Please arrange immediate medical assessment." << endl;
 }
 else
 {
-    cout << "General health complaint detected. Please consult the General Medicine department." << endl;
+    cout << "Digestive-related complaint detected. Please consult the Gastroenterology department." << endl;
 }
 
 
 
 
-
-
-
-
-
-
-
-
-
 }
-
-
-
-
-
-
-
-
-
-
-
 
 
 
 return 0;
 }
+
+
+
+
+
+
+
+
