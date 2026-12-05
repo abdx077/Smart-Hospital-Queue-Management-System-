@@ -13,50 +13,76 @@ int main()
     cout << "   Delivering advanced healthcare with a human touch.\n";
     cout << "=====================================================================\n";
 
-    int choice, age, departmentchoice;
+int choice, age, departmentchoice;
 
-    // DEPARTMENT TOKEN COUNTERS
+// arrays 
+string patientnames[100];
+string patientgenders[100];
+string patientissues[100];
+string patientdepartments[100];
+string patientstatuses[100];
 
-    int cardiologytoken = 0;
-    int dentistrytoken = 0;
-    int ophthalmologytoken = 0;
-    int orthopedicstoken = 0;
-    int dermatologytoken = 0;
-    int enttoken = 0;
-    int neurologytoken = 0;
-    int gastroenterologytoken = 0;
-    int urologytoken = 0;
-    int psychiatrytoken = 0;
-    int gynecologytoken = 0;
-    int generalmedicinetoken = 0;
+int patientages[100];
+int patienttokens[100];
 
-    // PATIENT AND QUEUE VARIABLES
+// DEPARTMENT TOKEN COUNTERS
 
-    int patientcounter = 1000;
-    int visitcounter = 1000;
-    int patienttoken = 0;
-    int averageconsultationtime = 10;
-    int waitingpatients = 0;
-    int estimatedwaitingtime = 0;
-    int queueposition = 0;
+int cardiologytoken = 0;
+int dentistrytoken = 0;
+int ophthalmologytoken = 0;
+int orthopedicstoken = 0;
+int dermatologytoken = 0;
+int enttoken = 0;
+int neurologytoken = 0;
+int gastroenterologytoken = 0;
+int urologytoken = 0;
+int psychiatrytoken = 0;
+int gynecologytoken = 0;
+int generalmedicinetoken = 0;
 
-    string patientid;
-    string visitid;
-    string queuestatus = "Waiting";
+// PATIENT AND QUEUE VARIABLES
 
-    string name, gender, issue;
-    string AID, APassword;
-    string RID, RPassword;
-    string DID, DPassword;
+int patientcounter = 1000;
+int visitcounter = 1000;
+int patienttoken = 0;
+int averageconsultationtime = 10;
+int waitingpatients = 0;
+int estimatedwaitingtime = 0;
+int queueposition = 0;
+int totalpatients = 0;
+// PATIENT DETAILS
 
-    string recommendedDepartment = "";
-    string confirmedDepartment = "";
+string patientid;
+string visitid;
+string name, gender, issue;
+string queuestatus = "Waiting";
 
-    string correctRID = "123007";
-    string correctRPassword = "123xyz";
+// RECEPTIONIST LOGIN
 
-    bool patientPending = false;
+string RID, RPassword;
+string correctRID = "123007";
+string correctRPassword = "123xyz";
 
+// DOCTOR LOGIN
+
+string did, dpass;
+string correctid = "123007";
+string correctpass = "123xyz";
+
+// ADMINISTRATION LOGIN
+
+string AID, APassword;
+
+// DEPARTMENT DETAILS
+
+string recommendedDepartment = "";
+string confirmedDepartment = "";
+string doctordepartment = "Cardiology";
+
+// PATIENT STATUS
+bool doctorloggedin = false;
+
+bool patientPending = false;
     // MAIN MENU
 
     cout << "Please Select Particular Option According To Your Requirement:" << endl;
@@ -123,16 +149,103 @@ int main()
             cout << "Please Enter Your Password: ";
             cin >> APassword;
             break;
+case 4:
+{
+    cout << "\n========== DOCTOR LOGIN ==========" << endl;
 
-        case 4:
+    cout << "Enter Doctor ID: ";
+    cin >> did;
 
-            cout << "Doctor Login" << endl;
-            cout << "Please Enter Your ID: ";
-            cin >> DID;
-            cout << "Please Enter Your Password: ";
-            cin >> DPassword;
-            break;
+    while(did != correctid)
+    {
+        cout << "Invalid ID. Try Again: ";
+        cin >> did;
+    }
 
+    cout << "Enter Password: ";
+    cin >> dpass;
+
+    while(dpass != correctpass)
+    {
+        cout << "Invalid Password. Try Again: ";
+        cin >> dpass;
+    }
+
+    cout << "\nDoctor Login Successful!" << endl;
+
+    doctorloggedin = true;
+
+    while(doctorloggedin == true)
+    {
+        int doctorchoice;
+
+        cout << "\n========== DOCTOR DASHBOARD ==========" << endl;
+
+        cout << "Welcome Doctor!" << endl;
+
+        cout << "1. View Waiting Patients & Call Patient" << endl;
+        cout << "2. View Patient Details" << endl;
+        cout << "3. Complete Consultation" << endl;
+        cout << "4. Refer Patient" << endl;
+        cout << "5. Logout" << endl;
+
+        cout << "\nEnter your choice: ";
+        cin >> doctorchoice;
+
+        switch(doctorchoice)
+        {
+            case 1:
+            {
+                cout << "\n========== WAITING PATIENTS ==========" << endl;
+
+                int found = 0;
+
+                for(int i = 0; i < totalpatients; i++)
+                {
+                    if(patientdepartments[i] == doctordepartment &&
+                       patientstatuses[i] == "Waiting")
+                    {
+                        found++;
+
+                        cout << "\nPatient Name: " << patientnames[i] << endl;
+                        cout << "Token Number: " << patienttokens[i] << endl;
+                        cout << "Department: " << patientdepartments[i] << endl;
+                        cout << "Status: " << patientstatuses[i] << endl;
+                    }
+                }
+
+                if(found == 0)
+                {
+                    cout << "No waiting patients in your department." << endl;
+                }
+
+                break;
+            }
+
+            case 2:
+                cout << "View Patient Details" << endl;
+                break;
+
+            case 3:
+                cout << "Complete Consultation" << endl;
+                break;
+
+            case 4:
+                cout << "Refer Patient" << endl;
+                break;
+
+            case 5:
+                cout << "Doctor Logout Successful!" << endl;
+                doctorloggedin = false;
+                break;
+
+            default:
+                cout << "Invalid Choice!" << endl;
+        }
+    }
+
+    break;
+}
         case 5:
 
             cout << "Thank you for using our system." << endl;
@@ -561,11 +674,9 @@ int main()
 
         cout << endl;
 
-        cout << "Dear " << name
-             << ", your information has been registered." << endl;
+        cout << "Dear " << name << ", your information has been registered." << endl;
 
-        cout << "Recommended Department: "
-             << recommendedDepartment << endl;
+        cout << "Recommended Department: "<< recommendedDepartment << endl;
 
         // RECEPTIONIST LOGIN
 
@@ -746,6 +857,17 @@ int main()
 
                 patientid = "P" + to_string(patientcounter);
                 visitid = "V" + to_string(visitcounter);
+                patientnames[totalpatients] = name;
+patientgenders[totalpatients] = gender;
+patientissues[totalpatients] = issue;
+patientages[totalpatients] = age;
+
+patientdepartments[totalpatients] = confirmedDepartment;
+
+patientstatuses[totalpatients] = "Waiting";
+patienttokens[totalpatients] = patienttoken;
+
+totalpatients++;
 
                 // WAITING TIME
 
@@ -780,6 +902,18 @@ int main()
             }
         }
     }
+    if(doctorloggedin == true)
+{
+    cout << "\n========== DOCTOR DASHBOARD ==========" << endl;
+
+    cout << "Welcome Doctor!" << endl;
+
+    cout << "1. View Waiting Patients" << endl;
+    cout << "2. View Patient Details" << endl;
+    cout << "3. Complete Consultation" << endl;
+    cout << "4. Refer Patient" << endl;
+    cout << "5. Logout" << endl;
+}
 
     return 0;
 }
