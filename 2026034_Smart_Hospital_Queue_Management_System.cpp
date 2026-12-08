@@ -261,18 +261,191 @@ bool patientPending = false;
 
                         break;
                     }
+case 2:
+            {
+                cout << "\n========== PATIENT DETAILS ==========" << endl;
 
-                    case 2:
-                        cout << "View Patient Details" << endl;
-                        break;
+                if(currentpatient != -1)
+                {
+                    cout << "\nPatient Name: "
+                         << patientnames[currentpatient] << endl;
 
+                    cout << "Gender: "
+                         << patientgenders[currentpatient] << endl;
+
+                    cout << "Age: "
+                         << patientages[currentpatient] << endl;
+
+                    cout << "Issue: "
+                         << patientissues[currentpatient] << endl;
+
+                    cout << "Department: "
+                         << patientdepartments[currentpatient] << endl;
+
+                    cout << "Token Number: "
+                         << patienttokens[currentpatient] << endl;
+
+                    cout << "Status: "
+                         << patientstatuses[currentpatient] << endl;
+                }
+                else
+                {
+                    cout << "No patient is currently called." << endl;
+                    cout << "Please call a patient first." << endl;
+                }
+
+                break;
+            }
                     case 3:
-                        cout << "Complete Consultation" << endl;
-                        break;
+            {
+                cout << "\n========== COMPLETE CONSULTATION ==========" << endl;
 
-                    case 4:
-                        cout << "Refer Patient" << endl;
-                        break;
+                if(currentpatient != -1)
+                {
+                    cout << "\nPatient Name: "
+                         << patientnames[currentpatient] << endl;
+
+                    cout << "Token Number: "
+                         << patienttokens[currentpatient] << endl;
+
+                    patientstatuses[currentpatient] = "Completed";
+
+                    cout << "\nConsultation Completed Successfully!" << endl;
+
+                    cout << "Patient Status: "
+                         << patientstatuses[currentpatient] << endl;
+
+                    currentpatient = -1;
+                }
+                else
+                {
+                    cout << "No patient is currently called." << endl;
+                    cout << "Please call a patient first." << endl;
+                }
+
+                break;
+            }
+
+        case 4:
+            {
+                cout << "\n========== REFER PATIENT ==========" << endl;
+
+                if(currentpatient != -1)
+                {
+                    cout << "\nPatient Name: "
+                         << patientnames[currentpatient] << endl;
+
+                    cout << "Current Department: "
+                         << patientdepartments[currentpatient] << endl;
+
+                    cout << "\nSelect Department to Refer:" << endl;
+
+                    cout << "1. Cardiology" << endl;
+                    cout << "2. Dentistry" << endl;
+                    cout << "3. Ophthalmology" << endl;
+                    cout << "4. Orthopedics" << endl;
+                    cout << "5. Dermatology" << endl;
+                    cout << "6. ENT" << endl;
+                    cout << "7. Neurology" << endl;
+                    cout << "8. Gastroenterology" << endl;
+                    cout << "9. Urology" << endl;
+                    cout << "10. Psychiatry" << endl;
+                    cout << "11. Gynecology" << endl;
+                    cout << "12. General Medicine" << endl;
+
+                    int referchoice;
+
+                    cout << "\nEnter Department Choice: ";
+                    cin >> referchoice;
+
+                    string referdepartment = "";
+
+                    switch(referchoice)
+                    {
+                        case 1:
+                            referdepartment = "Cardiology";
+                            break;
+
+                        case 2:
+                            referdepartment = "Dentistry";
+                            break;
+
+                        case 3:
+                            referdepartment = "Ophthalmology";
+                            break;
+
+                        case 4:
+                            referdepartment = "Orthopedics";
+                            break;
+
+                        case 5:
+                            referdepartment = "Dermatology";
+                            break;
+
+                        case 6:
+                            referdepartment = "ENT";
+                            break;
+
+                        case 7:
+                            referdepartment = "Neurology";
+                            break;
+
+                        case 8:
+                            referdepartment = "Gastroenterology";
+                            break;
+
+                        case 9:
+                            referdepartment = "Urology";
+                            break;
+
+                        case 10:
+                            referdepartment = "Psychiatry";
+                            break;
+
+                        case 11:
+                            referdepartment = "Gynecology";
+                            break;
+
+                        case 12:
+                            referdepartment = "General Medicine";
+                            break;
+
+                        default:
+                            cout << "Invalid Department Choice!" << endl;
+                    }
+
+                    if(referdepartment != "")
+                    {
+                        if(referdepartment != patientdepartments[currentpatient])
+                        {
+                            patientdepartments[currentpatient] = referdepartment;
+                            patientstatuses[currentpatient] = "Waiting";
+
+                            cout << "\nPatient Referred Successfully!" << endl;
+
+                            cout << "New Department: "
+                                 << patientdepartments[currentpatient] << endl;
+
+                            cout << "Patient Status: "
+                                 << patientstatuses[currentpatient] << endl;
+
+                            currentpatient = -1;
+                        }
+                        else
+                        {
+                            cout << "Patient is already assigned to this department." << endl;
+                        }
+                    }
+                }
+                else
+                {
+                    cout << "No patient is currently called." << endl;
+                    cout << "Please call a patient first." << endl;
+                }
+
+                break;
+            }
+        
 
                     case 5:
                         cout << "Doctor Logout Successful!" << endl;
