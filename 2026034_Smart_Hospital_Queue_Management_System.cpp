@@ -76,7 +76,7 @@ string AID, APassword;
 
 string recommendedDepartment = "";
 string confirmedDepartment = "";
-string doctordepartment = "Cardiology";
+string doctordepartment = "";
 
 // PATIENT STATUS
 bool doctorloggedin = false;
@@ -177,7 +177,52 @@ while(running == true)          // STEP 2: main menu loop shuru
 
             cout << "\nDoctor Login Successful!" << endl;
 
-            doctorloggedin = true;
+           cout << "\n========== SELECT YOUR DEPARTMENT ==========" << endl;
+
+cout << "1. Cardiology" << endl;
+cout << "2. Dentistry" << endl;
+cout << "3. Ophthalmology" << endl;
+cout << "4. Orthopedics" << endl;
+cout << "5. Dermatology" << endl;
+cout << "6. ENT" << endl;
+cout << "7. Neurology" << endl;
+cout << "8. Gastroenterology" << endl;
+cout << "9. Urology" << endl;
+cout << "10. Psychiatry" << endl;
+cout << "11. Gynecology" << endl;
+cout << "12. General Medicine" << endl;
+
+int doctorDepartmentChoice;
+
+cout << "\nEnter Your Department Number: ";
+cin >> doctorDepartmentChoice;
+
+while(doctorDepartmentChoice < 1 || doctorDepartmentChoice > 12)
+{
+    cout << "Invalid Choice! Enter Again: ";
+    cin >> doctorDepartmentChoice;
+}
+
+switch(doctorDepartmentChoice)
+{
+    case 1: doctordepartment = "Cardiology"; break;
+    case 2: doctordepartment = "Dentistry"; break;
+    case 3: doctordepartment = "Ophthalmology"; break;
+    case 4: doctordepartment = "Orthopedics"; break;
+    case 5: doctordepartment = "Dermatology"; break;
+    case 6: doctordepartment = "ENT"; break;
+    case 7: doctordepartment = "Neurology"; break;
+    case 8: doctordepartment = "Gastroenterology"; break;
+    case 9: doctordepartment = "Urology"; break;
+    case 10: doctordepartment = "Psychiatry"; break;
+    case 11: doctordepartment = "Gynecology"; break;
+    case 12: doctordepartment = "General Medicine"; break;
+}
+
+cout << "\nDepartment Selected Successfully!" << endl;
+cout << "Your Department: " << doctordepartment << endl;
+
+doctorloggedin = true;
 
             while(doctorloggedin == true)
             {
