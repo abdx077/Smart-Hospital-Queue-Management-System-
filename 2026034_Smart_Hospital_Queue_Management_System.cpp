@@ -20,6 +20,8 @@ string patientgenders[100];
 string patientissues[100];
 string patientdepartments[100];
 string patientstatuses[100];
+string patientids[100];
+string patientvisitids[100];
 
 int patientages[100];
 int patienttokens[100];
@@ -139,10 +141,46 @@ while(running == true)          // STEP 2: main menu loop shuru
 
             break;
 
-        case 2:
+     case 2:
+{
+    cout << "\n========== OLD PATIENT REGISTRATION ==========" << endl;
 
-            cout << "Old Patient Login will be connected with saved records later." << endl;
+    string oldpatientid;
+    int foundpatient = -1;
+
+    cout << "Enter Your Patient ID (e.g. P1001): ";
+    cin >> oldpatientid;
+
+    // SEARCH OLD PATIENT
+
+    for(int i = 0; i < totalpatients; i++)
+    {
+        if(patientids[i] == oldpatientid)
+        {
+            foundpatient = i;
             break;
+        }
+    }
+
+    if(foundpatient != -1)
+    {
+        cout << "\nPatient Found Successfully!" << endl;
+
+        cout << "Patient ID: " << patientids[foundpatient] << endl;
+        cout << "Patient Name: " << patientnames[foundpatient] << endl;
+        cout << "Gender: " << patientgenders[foundpatient] << endl;
+        cout << "Age: " << patientages[foundpatient] << endl;
+        cout << "Previous Issue: " << patientissues[foundpatient] << endl;
+        cout << "Previous Department: " << patientdepartments[foundpatient] << endl;
+        cout << "\nPatient Verification Successful!" << endl;
+    }
+    else
+    {
+        cout << "\nPatient ID Not Found!" << endl;
+    }
+
+    break;
+}
 
         case 3:
 
@@ -1090,26 +1128,9 @@ doctorloggedin = true;
                          << confirmedDepartment << endl;
 
                     break;
-            }
+            }          
+                  ophthalmologytoken++;
 
-            // TOKEN GENERATION
-            // IMPORTANT: This block is OUTSIDE the department switch.
-
-            patienttoken = 0;   // purane patient ka token clear karo
-
-            if(confirmedDepartment == "Cardiology")
-            {
-                cardiologytoken++;
-                patienttoken = cardiologytoken;
-            }
-            else if(confirmedDepartment == "Dentistry")
-            {
-                dentistrytoken++;
-                patienttoken = dentistrytoken;
-            }
-            else if(confirmedDepartment == "Ophthalmology")
-            {
-                ophthalmologytoken++;
                 patienttoken = ophthalmologytoken;
             }
             else if(confirmedDepartment == "Orthopedics")
@@ -1172,12 +1193,13 @@ doctorloggedin = true;
                 patientgenders[totalpatients] = gender;
                 patientissues[totalpatients] = issue;
                 patientages[totalpatients] = age;
+patientdepartments[totalpatients] = confirmedDepartment;
 
-                patientdepartments[totalpatients] = confirmedDepartment;
+patientids[totalpatients] = patientid;
+patientvisitids[totalpatients] = visitid;
 
-                patientstatuses[totalpatients] = "Waiting";
-                patienttokens[totalpatients] = patienttoken;
-
+patientstatuses[totalpatients] = "Waiting";
+patienttokens[totalpatients] = patienttoken;
                 totalpatients++;
 
                 // WAITING TIME
@@ -1216,7 +1238,7 @@ doctorloggedin = true;
         patientPending = false;   // STEP 4: registration complete, flag reset
     }       // if(patientPending == true) ka end
 
-}           // STEP 5: while(running == true) ka end
+    // STEP 5: while(running == true) ka end
 
 return 0;
 }
