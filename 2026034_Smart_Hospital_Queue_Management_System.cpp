@@ -1,4 +1,3 @@
-
 #include <iostream>
 #include <string>
 #include <cctype>
@@ -81,7 +80,7 @@ string doctordepartment = "Cardiology";
 
 // PATIENT STATUS
 bool doctorloggedin = false;
-
+int currentpatient = -1;
 bool patientPending = false;
     // MAIN MENU
 
@@ -149,103 +148,145 @@ bool patientPending = false;
             cout << "Please Enter Your Password: ";
             cin >> APassword;
             break;
-case 4:
-{
-    cout << "\n========== DOCTOR LOGIN ==========" << endl;
 
-    cout << "Enter Doctor ID: ";
-    cin >> did;
-
-    while(did != correctid)
-    {
-        cout << "Invalid ID. Try Again: ";
-        cin >> did;
-    }
-
-    cout << "Enter Password: ";
-    cin >> dpass;
-
-    while(dpass != correctpass)
-    {
-        cout << "Invalid Password. Try Again: ";
-        cin >> dpass;
-    }
-
-    cout << "\nDoctor Login Successful!" << endl;
-
-    doctorloggedin = true;
-
-    while(doctorloggedin == true)
-    {
-        int doctorchoice;
-
-        cout << "\n========== DOCTOR DASHBOARD ==========" << endl;
-
-        cout << "Welcome Doctor!" << endl;
-
-        cout << "1. View Waiting Patients & Call Patient" << endl;
-        cout << "2. View Patient Details" << endl;
-        cout << "3. Complete Consultation" << endl;
-        cout << "4. Refer Patient" << endl;
-        cout << "5. Logout" << endl;
-
-        cout << "\nEnter your choice: ";
-        cin >> doctorchoice;
-
-        switch(doctorchoice)
+        case 4:
         {
-            case 1:
+            cout << "\n========== DOCTOR LOGIN ==========" << endl;
+
+            cout << "Enter Doctor ID: ";
+            cin >> did;
+
+            while(did != correctid)
             {
-                cout << "\n========== WAITING PATIENTS ==========" << endl;
-
-                int found = 0;
-
-                for(int i = 0; i < totalpatients; i++)
-                {
-                    if(patientdepartments[i] == doctordepartment &&
-                       patientstatuses[i] == "Waiting")
-                    {
-                        found++;
-
-                        cout << "\nPatient Name: " << patientnames[i] << endl;
-                        cout << "Token Number: " << patienttokens[i] << endl;
-                        cout << "Department: " << patientdepartments[i] << endl;
-                        cout << "Status: " << patientstatuses[i] << endl;
-                    }
-                }
-
-                if(found == 0)
-                {
-                    cout << "No waiting patients in your department." << endl;
-                }
-
-                break;
+                cout << "Invalid ID. Try Again: ";
+                cin >> did;
             }
 
-            case 2:
-                cout << "View Patient Details" << endl;
-                break;
+            cout << "Enter Password: ";
+            cin >> dpass;
 
-            case 3:
-                cout << "Complete Consultation" << endl;
-                break;
+            while(dpass != correctpass)
+            {
+                cout << "Invalid Password. Try Again: ";
+                cin >> dpass;
+            }
 
-            case 4:
-                cout << "Refer Patient" << endl;
-                break;
+            cout << "\nDoctor Login Successful!" << endl;
 
-            case 5:
-                cout << "Doctor Logout Successful!" << endl;
-                doctorloggedin = false;
-                break;
+            doctorloggedin = true;
 
-            default:
-                cout << "Invalid Choice!" << endl;
-        }
-    }
+            while(doctorloggedin == true)
+            {
+                int doctorchoice;
 
-    break;
-}
+                cout << "\n========== DOCTOR DASHBOARD ==========" << endl;
+                cout << "Welcome Doctor!" << endl;
+                cout << "1. View Waiting Patients & Call Patient" << endl;
+                cout << "2. View Patient Details" << endl;
+                cout << "3. Complete Consultation" << endl;
+                cout << "4. Refer Patient" << endl;
+                cout << "5. Logout" << endl;
+
+                cout << "\nEnter your choice: ";
+                cin >> doctorchoice;
+
+                switch(doctorchoice)
+                {
+                    case 1:
+                    {
+                        cout << "\n========== WAITING PATIENTS ==========" << endl;
+
+                        int found = 0;
+
+                        for(int i = 0; i < totalpatients; i++)
+                        {
+                            if(patientdepartments[i] == doctordepartment &&
+                               patientstatuses[i] == "Waiting")
+                            {
+                                found++;
+
+                                cout << "\nPatient Name: " << patientnames[i] << endl;
+                                cout << "Token Number: " << patienttokens[i] << endl;
+                                cout << "Department: " << patientdepartments[i] << endl;
+                                cout << "Status: " << patientstatuses[i] << endl;
+                            }
+                        }
+
+                        if(found == 0)
+                        {
+                            cout << "No waiting patients in your department." << endl;
+                        }
+                        else
+                        {
+                            int calltoken;
+
+                            cout << "\nEnter Token Number to Call Patient: ";
+                            cin >> calltoken;
+
+                            int patientfound = -1;
+
+                            for(int i = 0; i < totalpatients; i++)
+                            {
+                                if(patientdepartments[i] == doctordepartment &&
+                                   patienttokens[i] == calltoken &&
+                                   patientstatuses[i] == "Waiting")
+                                {
+                                    patientfound = i;
+                                    break;
+                                }
+                            }
+
+                            if(patientfound != -1)
+                            {
+                                if(currentpatient == -1)
+                                {
+                                    currentpatient = patientfound;
+                                    patientstatuses[currentpatient] = "Called";
+
+                                    cout << "\nPatient Called Successfully!" << endl;
+                                    cout << "Patient Name: " << patientnames[currentpatient] << endl;
+                                    cout << "Token Number: " << patienttokens[currentpatient] << endl;
+                                    cout << "Status: " << patientstatuses[currentpatient] << endl;
+                                }
+                                else
+                                {
+                                    cout << "Another patient is already called." << endl;
+                                }
+                            }
+                            else
+                            {
+                                cout << "Invalid Token Number or Patient Not Waiting." << endl;
+                            }
+                        }
+
+                        break;
+                    }
+
+                    case 2:
+                        cout << "View Patient Details" << endl;
+                        break;
+
+                    case 3:
+                        cout << "Complete Consultation" << endl;
+                        break;
+
+                    case 4:
+                        cout << "Refer Patient" << endl;
+                        break;
+
+                    case 5:
+                        cout << "Doctor Logout Successful!" << endl;
+                        doctorloggedin = false;
+                        break;
+                }
+                    default:
+                        cout << "Invalid Choice!" << endl;
+                }
+            }  
+
+            break;  
+
+       
         case 5:
 
             cout << "Thank you for using our system." << endl;
