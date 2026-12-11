@@ -285,6 +285,11 @@ doctorids[1] = "D102";
 doctorpasswords[1] = "xyz123";
 doctordepartments[1] = "Cardiology";
 
+string visitrecordids[100];
+string visitpatientids[100];
+string visitstatuses[100];
+
+int visittokens[100];
 // DOCTOR RECORDS
 
 
