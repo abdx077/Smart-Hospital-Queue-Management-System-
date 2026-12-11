@@ -3,6 +3,254 @@
 #include <cctype>
 using namespace std;
 
+void adddoctor(string doctornames[], string doctorids[],
+               string doctorpasswords[], string doctordepartments[],
+               int &totaldoctors)
+{
+    if(totaldoctors >= 50)
+    {
+        cout << "\nDoctor Limit Reached!" << endl;
+        return;
+    }
+
+    cout << "\n========== ADD NEW DOCTOR ==========" << endl;
+
+    string newname, newid, newpassword;
+    int duplicate = 0;
+
+    cout << "Enter Doctor Name: ";
+    cin.ignore();
+    getline(cin, newname);
+
+    cout << "Enter Doctor ID: ";
+    cin >> newid;
+
+    for(int i = 0; i < totaldoctors; i++)
+    {
+        if(doctorids[i] == newid)
+        {
+            duplicate = 1;
+            break;
+        }
+    }
+
+    if(duplicate == 1)
+    {
+        cout << "\nThis Doctor ID Already Exists!" << endl;
+        return;
+    }
+
+    cout << "Enter Doctor Password: ";
+    cin >> newpassword;
+
+    cout << "\nSelect Department:" << endl;
+    cout << "1. Cardiology\n2. Dentistry\n3. Ophthalmology\n";
+    cout << "4. Orthopedics\n5. Dermatology\n6. ENT\n";
+    cout << "7. Neurology\n8. Gastroenterology\n9. Urology\n";
+    cout << "10. Psychiatry\n11. Gynecology\n12. General Medicine\n";
+
+    int departmentchoice;
+    string newdepartment = "";
+
+    cout << "\nEnter Department Number: ";
+    cin >> departmentchoice;
+
+    switch(departmentchoice)
+    {
+        case 1: newdepartment = "Cardiology"; break;
+        case 2: newdepartment = "Dentistry"; break;
+        case 3: newdepartment = "Ophthalmology"; break;
+        case 4: newdepartment = "Orthopedics"; break;
+        case 5: newdepartment = "Dermatology"; break;
+        case 6: newdepartment = "ENT"; break;
+        case 7: newdepartment = "Neurology"; break;
+        case 8: newdepartment = "Gastroenterology"; break;
+        case 9: newdepartment = "Urology"; break;
+        case 10: newdepartment = "Psychiatry"; break;
+        case 11: newdepartment = "Gynecology"; break;
+        case 12: newdepartment = "General Medicine"; break;
+
+        default:
+            cout << "\nInvalid Department!" << endl;
+            return;
+    }
+
+    doctornames[totaldoctors] = newname;
+    doctorids[totaldoctors] = newid;
+    doctorpasswords[totaldoctors] = newpassword;
+    doctordepartments[totaldoctors] = newdepartment;
+
+    totaldoctors++;
+
+    cout << "\nDoctor Added Successfully!" << endl;
+}
+void viewdoctors(string doctornames[], string doctorids[],
+                 string doctordepartments[], int totaldoctors)
+{
+    cout << "\n========== ALL REGISTERED DOCTORS ==========" << endl;
+
+    if(totaldoctors == 0)
+    {
+        cout << "\nNo Doctors Registered Yet!" << endl;
+        return;
+    }
+
+    for(int i = 0; i < totaldoctors; i++)
+    {
+        cout << "\nDoctor Number: " << i + 1 << endl;
+        cout << "Doctor Name: " << doctornames[i] << endl;
+        cout << "Doctor ID: " << doctorids[i] << endl;
+        cout << "Department: " << doctordepartments[i] << endl;
+        cout << "-----------------------------------" << endl;
+    }
+}
+void searchdoctor(string doctornames[], string doctorids[],
+                  string doctordepartments[], int totaldoctors)
+{
+    string searchid;
+    int found = -1;
+
+    cout << "\n========== SEARCH DOCTOR ==========" << endl;
+    cout << "Enter Doctor ID: ";
+    cin >> searchid;
+
+    for(int i = 0; i < totaldoctors; i++)
+    {
+        if(doctorids[i] == searchid)
+        {
+            found = i;
+            break;
+        }
+    }
+
+    if(found != -1)
+    {
+        cout << "\nDoctor Found Successfully!" << endl;
+        cout << "Doctor Name: " << doctornames[found] << endl;
+        cout << "Doctor ID: " << doctorids[found] << endl;
+        cout << "Department: " << doctordepartments[found] << endl;
+    }
+    else
+    {
+        cout << "\nDoctor Not Found!" << endl;
+    }
+}
+void updatedoctor(string doctornames[], string doctorids[],
+                  string doctorpasswords[], string doctordepartments[],
+                  int totaldoctors)
+{
+    string searchid;
+    int found = -1;
+
+    cout << "\n========== UPDATE DOCTOR ==========" << endl;
+    cout << "Enter Doctor ID: ";
+    cin >> searchid;
+
+    for(int i = 0; i < totaldoctors; i++)
+    {
+        if(doctorids[i] == searchid)
+        {
+            found = i;
+            break;
+        }
+    }
+
+    if(found != -1)
+    {
+        cout << "\nDoctor Found!" << endl;
+        cout << "Current Name: " << doctornames[found] << endl;
+        cout << "Current Department: " << doctordepartments[found] << endl;
+
+        cin.ignore();
+
+        cout << "\nEnter New Doctor Name: ";
+        getline(cin, doctornames[found]);
+
+        cout << "Enter New Password: ";
+        cin >> doctorpasswords[found];
+
+        cout << "\nSelect New Department:" << endl;
+        cout << "1. Cardiology\n2. Dentistry\n3. Ophthalmology\n";
+        cout << "4. Orthopedics\n5. Dermatology\n6. ENT\n";
+        cout << "7. Neurology\n8. Gastroenterology\n9. Urology\n";
+        cout << "10. Psychiatry\n11. Gynecology\n12. General Medicine\n";
+
+        int choice;
+        cout << "\nEnter Department Number: ";
+        cin >> choice;
+
+        switch(choice)
+        {
+            case 1: doctordepartments[found] = "Cardiology"; break;
+            case 2: doctordepartments[found] = "Dentistry"; break;
+            case 3: doctordepartments[found] = "Ophthalmology"; break;
+            case 4: doctordepartments[found] = "Orthopedics"; break;
+            case 5: doctordepartments[found] = "Dermatology"; break;
+            case 6: doctordepartments[found] = "ENT"; break;
+            case 7: doctordepartments[found] = "Neurology"; break;
+            case 8: doctordepartments[found] = "Gastroenterology"; break;
+            case 9: doctordepartments[found] = "Urology"; break;
+            case 10: doctordepartments[found] = "Psychiatry"; break;
+            case 11: doctordepartments[found] = "Gynecology"; break;
+            case 12: doctordepartments[found] = "General Medicine"; break;
+
+            default:
+                cout << "\nInvalid Department Choice!" << endl;
+                return;
+        }
+
+        cout << "\nDoctor Details Updated Successfully!" << endl;
+    }
+    else
+    {
+        cout << "\nDoctor Not Found!" << endl;
+    }
+}
+void removedoctor(string doctornames[], string doctorids[],
+                  string doctorpasswords[], string doctordepartments[],
+                  int &totaldoctors)
+{
+    string searchid;
+    int found = -1;
+
+    cout << "\n========== REMOVE DOCTOR ==========" << endl;
+
+    cout << "Enter Doctor ID: ";
+    cin >> searchid;
+
+    // SEARCH DOCTOR
+
+    for(int i = 0; i < totaldoctors; i++)
+    {
+        if(doctorids[i] == searchid)
+        {
+            found = i;
+            break;
+        }
+    }
+
+    if(found != -1)
+    {
+        // SHIFT RECORDS LEFT
+
+        for(int i = found; i < totaldoctors - 1; i++)
+        {
+            doctornames[i] = doctornames[i + 1];
+            doctorids[i] = doctorids[i + 1];
+            doctorpasswords[i] = doctorpasswords[i + 1];
+            doctordepartments[i] = doctordepartments[i + 1];
+        }
+
+        totaldoctors--;
+
+        cout << "\nDoctor Removed Successfully!" << endl;
+    }
+    else
+    {
+        cout << "\nDoctor Not Found!" << endl;
+    }
+}
+
 int main()
 {
     // WELCOME BANNER (sirf ek baar print hoga)
@@ -22,6 +270,26 @@ string patientdepartments[100];
 string patientstatuses[100];
 string patientids[100];
 string patientvisitids[100];
+
+string doctornames[50];
+string doctorids[50];
+string doctorpasswords[50];
+string doctordepartments[50];
+doctornames[0] = "Ahmed";
+doctorids[0] = "D101";
+doctorpasswords[0] = "abc123";
+doctordepartments[0] = "Cardiology";
+
+doctornames[1] = "Ali";
+doctorids[1] = "D102";
+doctorpasswords[1] = "xyz123";
+doctordepartments[1] = "Cardiology";
+
+// DOCTOR RECORDS
+
+
+
+int totaldoctors = 0;
 
 int patientages[100];
 int patienttokens[100];
@@ -72,7 +340,7 @@ string correctpass = "123xyz";
 
 // ADMINISTRATION LOGIN
 
-string AID, APassword;
+string AID="123007", APassword="123xyz";
 
 // DEPARTMENT DETAILS
 
@@ -182,409 +450,367 @@ while(running == true)          // STEP 2: main menu loop shuru
     break;
 }
 
-        case 3:
+    
+case 3:
+{
+    cout << "\n========== ADMINISTRATION LOGIN ==========" << endl;
 
-            cout << "Administration Login" << endl;
-            cout << "Please Enter Your ID: ";
-            cin >> AID;
-            cout << "Please Enter Your Password: ";
-            cin >> APassword;
+    cout << "Please Enter Your ID: ";
+    cin >> AID;
+
+    cout << "Please Enter Your Password: ";
+    cin >> APassword;
+
+    if(AID == "123007" && APassword == "123xyz")
+    {
+        cout << "\nAdministration Login Successful!" << endl;
+
+        int adminchoice;
+
+do
+{
+    cout << "\n========== ADMIN DASHBOARD ==========" << endl;
+    cout << "1. Add New Doctor" << endl;
+    cout << "2. View All Doctors" << endl;
+    cout << "3. Search Doctor" << endl;
+    cout << "4. Update Doctor" << endl;
+    cout << "5. Remove Doctor" << endl;
+    cout << "6. Logout" << endl;
+
+    cout << "\nEnter Your Choice: ";
+    cin >> adminchoice;
+
+    switch(adminchoice)
+    {
+        case 1:
+            adddoctor(doctornames, doctorids, doctorpasswords,
+                      doctordepartments, totaldoctors);
+            break;
+
+        case 2:
+            viewdoctors(doctornames, doctorids,
+                        doctordepartments, totaldoctors);
+            break;
+
+        case 3:
+            searchdoctor(doctornames, doctorids,
+                         doctordepartments, totaldoctors);
             break;
 
         case 4:
+            updatedoctor(doctornames, doctorids, doctorpasswords,
+                         doctordepartments, totaldoctors);
+            break;
+
+        case 5:
+            removedoctor(doctornames, doctorids, doctorpasswords,
+                         doctordepartments, totaldoctors);
+            break;
+
+        case 6:
+            cout << "\nAdmin Logged Out Successfully!" << endl;
+            break;
+
+        default:
+            cout << "\nInvalid Choice!" << endl;
+    }
+
+} while(adminchoice != 6);
+    }
+    else
+    {
+        cout << "\nInvalid Administration ID or Password!" << endl;
+    }
+
+    break;
+}
+  
+case 4:
+{
+    cout << "\n========== DOCTOR LOGIN ==========" << endl;
+
+    if(totaldoctors == 0)
+    {
+        cout << "\nNo Doctors Registered Yet!" << endl;
+        cout << "Please Ask Administration to Add Doctors." << endl;
+        break;
+    }
+
+    string loginid, loginpassword;
+    int doctorfound = -1;
+
+    cout << "Enter Doctor ID: ";
+    cin >> loginid;
+
+    cout << "Enter Password: ";
+    cin >> loginpassword;
+
+    // VERIFY DOCTOR LOGIN
+
+    for(int i = 0; i < totaldoctors; i++)
+    {
+        if(doctorids[i] == loginid &&
+           doctorpasswords[i] == loginpassword)
         {
-            cout << "\n========== DOCTOR LOGIN ==========" << endl;
+            doctorfound = i;
+            break;
+        }
+    }
 
-            cout << "Enter Doctor ID: ";
-            cin >> did;
+    if(doctorfound == -1)
+    {
+        cout << "\nInvalid Doctor ID or Password!" << endl;
+        break;
+    }
 
-            while(did != correctid)
+    // AUTOMATIC DEPARTMENT ASSIGNMENT
+
+    doctordepartment = doctordepartments[doctorfound];
+
+    cout << "\nDoctor Login Successful!" << endl;
+    cout << "Welcome Dr. " << doctornames[doctorfound] << endl;
+    cout << "Your Department: " << doctordepartment << endl;
+
+    doctorloggedin = true;
+
+    while(doctorloggedin == true)
+    {
+        int doctorchoice;
+
+        cout << "\n========== DOCTOR DASHBOARD ==========" << endl;
+        cout << "Welcome Dr. " << doctornames[doctorfound] << endl;
+        cout << "Department: " << doctordepartment << endl;
+        cout << "1. View Waiting Patients & Call Patient" << endl;
+        cout << "2. View Patient Details" << endl;
+        cout << "3. Complete Consultation" << endl;
+        cout << "4. Refer Patient" << endl;
+        cout << "5. Logout" << endl;
+
+        cout << "\nEnter your choice: ";
+        cin >> doctorchoice;
+
+        switch(doctorchoice)
+        {
+            // CASE 1: VIEW WAITING PATIENTS & CALL PATIENT
+            case 1:
             {
-                cout << "Invalid ID. Try Again: ";
-                cin >> did;
-            }
+                cout << "\n========== WAITING PATIENTS ==========" << endl;
 
-            cout << "Enter Password: ";
-            cin >> dpass;
+                int found = 0;
 
-            while(dpass != correctpass)
-            {
-                cout << "Invalid Password. Try Again: ";
-                cin >> dpass;
-            }
-
-            cout << "\nDoctor Login Successful!" << endl;
-
-           cout << "\n========== SELECT YOUR DEPARTMENT ==========" << endl;
-
-cout << "1. Cardiology" << endl;
-cout << "2. Dentistry" << endl;
-cout << "3. Ophthalmology" << endl;
-cout << "4. Orthopedics" << endl;
-cout << "5. Dermatology" << endl;
-cout << "6. ENT" << endl;
-cout << "7. Neurology" << endl;
-cout << "8. Gastroenterology" << endl;
-cout << "9. Urology" << endl;
-cout << "10. Psychiatry" << endl;
-cout << "11. Gynecology" << endl;
-cout << "12. General Medicine" << endl;
-
-int doctorDepartmentChoice;
-
-cout << "\nEnter Your Department Number: ";
-cin >> doctorDepartmentChoice;
-
-while(doctorDepartmentChoice < 1 || doctorDepartmentChoice > 12)
-{
-    cout << "Invalid Choice! Enter Again: ";
-    cin >> doctorDepartmentChoice;
-}
-
-switch(doctorDepartmentChoice)
-{
-    case 1: doctordepartment = "Cardiology"; break;
-    case 2: doctordepartment = "Dentistry"; break;
-    case 3: doctordepartment = "Ophthalmology"; break;
-    case 4: doctordepartment = "Orthopedics"; break;
-    case 5: doctordepartment = "Dermatology"; break;
-    case 6: doctordepartment = "ENT"; break;
-    case 7: doctordepartment = "Neurology"; break;
-    case 8: doctordepartment = "Gastroenterology"; break;
-    case 9: doctordepartment = "Urology"; break;
-    case 10: doctordepartment = "Psychiatry"; break;
-    case 11: doctordepartment = "Gynecology"; break;
-    case 12: doctordepartment = "General Medicine"; break;
-}
-
-cout << "\nDepartment Selected Successfully!" << endl;
-cout << "Your Department: " << doctordepartment << endl;
-
-doctorloggedin = true;
-
-            while(doctorloggedin == true)
-            {
-                int doctorchoice;
-
-                cout << "\n========== DOCTOR DASHBOARD ==========" << endl;
-                cout << "Welcome Doctor!" << endl;
-                cout << "1. View Waiting Patients & Call Patient" << endl;
-                cout << "2. View Patient Details" << endl;
-                cout << "3. Complete Consultation" << endl;
-                cout << "4. Refer Patient" << endl;
-                cout << "5. Logout" << endl;
-
-                cout << "\nEnter your choice: ";
-                cin >> doctorchoice;
-
-                switch(doctorchoice)
+                for(int i = 0; i < totalpatients; i++)
                 {
-                    // CASE 1: VIEW WAITING PATIENTS & CALL PATIENT
-                    case 1:
+                    if(patientdepartments[i] == doctordepartment &&
+                       patientstatuses[i] == "Waiting")
                     {
-                        cout << "\n========== WAITING PATIENTS ==========" << endl;
+                        found++;
 
-                        int found = 0;
+                        cout << "\nPatient Name: " << patientnames[i] << endl;
+                        cout << "Token Number: " << patienttokens[i] << endl;
+                        cout << "Department: " << patientdepartments[i] << endl;
+                        cout << "Status: " << patientstatuses[i] << endl;
+                    }
+                }
 
-                        for(int i = 0; i < totalpatients; i++)
+                if(found == 0)
+                {
+                    cout << "No waiting patients in your department." << endl;
+                }
+                else
+                {
+                    int calltoken;
+
+                    cout << "\nEnter Token Number to Call Patient: ";
+                    cin >> calltoken;
+
+                    int patientfound = -1;
+
+                    for(int i = 0; i < totalpatients; i++)
+                    {
+                        if(patientdepartments[i] == doctordepartment &&
+                           patienttokens[i] == calltoken &&
+                           patientstatuses[i] == "Waiting")
                         {
-                            if(patientdepartments[i] == doctordepartment &&
-                               patientstatuses[i] == "Waiting")
-                            {
-                                found++;
-
-                                cout << "\nPatient Name: "
-                                     << patientnames[i] << endl;
-
-                                cout << "Token Number: "
-                                     << patienttokens[i] << endl;
-
-                                cout << "Department: "
-                                     << patientdepartments[i] << endl;
-
-                                cout << "Status: "
-                                     << patientstatuses[i] << endl;
-                            }
+                            patientfound = i;
+                            break;
                         }
+                    }
 
-                        if(found == 0)
+                    if(patientfound != -1)
+                    {
+                        if(currentpatient == -1)
                         {
-                            cout << "No waiting patients in your department." << endl;
+                            currentpatient = patientfound;
+                            patientstatuses[currentpatient] = "Called";
+
+                            cout << "\nPatient Called Successfully!" << endl;
+                            cout << "Patient Name: " << patientnames[currentpatient] << endl;
+                            cout << "Token Number: " << patienttokens[currentpatient] << endl;
+                            cout << "Status: " << patientstatuses[currentpatient] << endl;
                         }
                         else
                         {
-                            int calltoken;
-
-                            cout << "\nEnter Token Number to Call Patient: ";
-                            cin >> calltoken;
-
-                            int patientfound = -1;
-
-                            for(int i = 0; i < totalpatients; i++)
-                            {
-                                if(patientdepartments[i] == doctordepartment &&
-                                   patienttokens[i] == calltoken &&
-                                   patientstatuses[i] == "Waiting")
-                                {
-                                    patientfound = i;
-                                    break;
-                                }
-                            }
-
-                            if(patientfound != -1)
-                            {
-                                if(currentpatient == -1)
-                                {
-                                    currentpatient = patientfound;
-
-                                    patientstatuses[currentpatient] = "Called";
-
-                                    cout << "\nPatient Called Successfully!" << endl;
-
-                                    cout << "Patient Name: "
-                                         << patientnames[currentpatient] << endl;
-
-                                    cout << "Token Number: "
-                                         << patienttokens[currentpatient] << endl;
-
-                                    cout << "Status: "
-                                         << patientstatuses[currentpatient] << endl;
-                                }
-                                else
-                                {
-                                    cout << "Another patient is already called." << endl;
-                                }
-                            }
-                            else
-                            {
-                                cout << "Invalid Token Number or Patient Not Waiting."
-                                     << endl;
-                            }
+                            cout << "Another patient is already called." << endl;
                         }
+                    }
+                    else
+                    {
+                        cout << "Invalid Token Number or Patient Not Waiting." << endl;
+                    }
+                }
 
-                        break;
+                break;
+            }
+
+            // CASE 2: VIEW PATIENT DETAILS
+            case 2:
+            {
+                cout << "\n========== PATIENT DETAILS ==========" << endl;
+
+                if(currentpatient != -1)
+                {
+                    cout << "\nPatient Name: " << patientnames[currentpatient] << endl;
+                    cout << "Gender: " << patientgenders[currentpatient] << endl;
+                    cout << "Age: " << patientages[currentpatient] << endl;
+                    cout << "Issue: " << patientissues[currentpatient] << endl;
+                    cout << "Department: " << patientdepartments[currentpatient] << endl;
+                    cout << "Token Number: " << patienttokens[currentpatient] << endl;
+                    cout << "Status: " << patientstatuses[currentpatient] << endl;
+                }
+                else
+                {
+                    cout << "No patient is currently called." << endl;
+                    cout << "Please call a patient first." << endl;
+                }
+
+                break;
+            }
+
+            // CASE 3: COMPLETE CONSULTATION
+            case 3:
+            {
+                cout << "\n========== COMPLETE CONSULTATION ==========" << endl;
+
+                if(currentpatient != -1)
+                {
+                    cout << "\nPatient Name: " << patientnames[currentpatient] << endl;
+                    cout << "Token Number: " << patienttokens[currentpatient] << endl;
+
+                    patientstatuses[currentpatient] = "Completed";
+
+                    cout << "\nConsultation Completed Successfully!" << endl;
+                    cout << "Patient Status: " << patientstatuses[currentpatient] << endl;
+
+                    currentpatient = -1;
+                }
+                else
+                {
+                    cout << "No patient is currently called." << endl;
+                    cout << "Please call a patient first." << endl;
+                }
+
+                break;
+            }
+
+            // CASE 4: REFER PATIENT
+            case 4:
+            {
+                cout << "\n========== REFER PATIENT ==========" << endl;
+
+                if(currentpatient != -1)
+                {
+                    cout << "\nPatient Name: " << patientnames[currentpatient] << endl;
+                    cout << "Current Department: " << patientdepartments[currentpatient] << endl;
+
+                    cout << "\nSelect Department to Refer:" << endl;
+                    cout << "1. Cardiology" << endl;
+                    cout << "2. Dentistry" << endl;
+                    cout << "3. Ophthalmology" << endl;
+                    cout << "4. Orthopedics" << endl;
+                    cout << "5. Dermatology" << endl;
+                    cout << "6. ENT" << endl;
+                    cout << "7. Neurology" << endl;
+                    cout << "8. Gastroenterology" << endl;
+                    cout << "9. Urology" << endl;
+                    cout << "10. Psychiatry" << endl;
+                    cout << "11. Gynecology" << endl;
+                    cout << "12. General Medicine" << endl;
+
+                    int referchoice;
+
+                    cout << "\nEnter Department Choice: ";
+                    cin >> referchoice;
+
+                    string referdepartment = "";
+
+                    switch(referchoice)
+                    {
+                        case 1: referdepartment = "Cardiology"; break;
+                        case 2: referdepartment = "Dentistry"; break;
+                        case 3: referdepartment = "Ophthalmology"; break;
+                        case 4: referdepartment = "Orthopedics"; break;
+                        case 5: referdepartment = "Dermatology"; break;
+                        case 6: referdepartment = "ENT"; break;
+                        case 7: referdepartment = "Neurology"; break;
+                        case 8: referdepartment = "Gastroenterology"; break;
+                        case 9: referdepartment = "Urology"; break;
+                        case 10: referdepartment = "Psychiatry"; break;
+                        case 11: referdepartment = "Gynecology"; break;
+                        case 12: referdepartment = "General Medicine"; break;
+
+                        default:
+                            cout << "Invalid Department Choice!" << endl;
                     }
 
-
-                    // CASE 2: VIEW PATIENT DETAILS
-                    case 2:
+                    if(referdepartment != "")
                     {
-                        cout << "\n========== PATIENT DETAILS ==========" << endl;
-
-                        if(currentpatient != -1)
+                        if(referdepartment != patientdepartments[currentpatient])
                         {
-                            cout << "\nPatient Name: "
-                                 << patientnames[currentpatient] << endl;
+                            patientdepartments[currentpatient] = referdepartment;
+                            patientstatuses[currentpatient] = "Waiting";
 
-                            cout << "Gender: "
-                                 << patientgenders[currentpatient] << endl;
-
-                            cout << "Age: "
-                                 << patientages[currentpatient] << endl;
-
-                            cout << "Issue: "
-                                 << patientissues[currentpatient] << endl;
-
-                            cout << "Department: "
-                                 << patientdepartments[currentpatient] << endl;
-
-                            cout << "Token Number: "
-                                 << patienttokens[currentpatient] << endl;
-
-                            cout << "Status: "
-                                 << patientstatuses[currentpatient] << endl;
-                        }
-                        else
-                        {
-                            cout << "No patient is currently called." << endl;
-                            cout << "Please call a patient first." << endl;
-                        }
-
-                        break;
-                    }
-
-
-                    // CASE 3: COMPLETE CONSULTATION
-                    case 3:
-                    {
-                        cout << "\n========== COMPLETE CONSULTATION ==========" << endl;
-
-                        if(currentpatient != -1)
-                        {
-                            cout << "\nPatient Name: "
-                                 << patientnames[currentpatient] << endl;
-
-                            cout << "Token Number: "
-                                 << patienttokens[currentpatient] << endl;
-
-                            patientstatuses[currentpatient] = "Completed";
-
-                            cout << "\nConsultation Completed Successfully!" << endl;
-
-                            cout << "Patient Status: "
-                                 << patientstatuses[currentpatient] << endl;
+                            cout << "\nPatient Referred Successfully!" << endl;
+                            cout << "New Department: " << patientdepartments[currentpatient] << endl;
+                            cout << "Patient Status: " << patientstatuses[currentpatient] << endl;
 
                             currentpatient = -1;
                         }
                         else
                         {
-                            cout << "No patient is currently called." << endl;
-                            cout << "Please call a patient first." << endl;
+                            cout << "Patient is already assigned to this department." << endl;
                         }
-
-                        break;
                     }
+                }
+                else
+                {
+                    cout << "No patient is currently called." << endl;
+                    cout << "Please call a patient first." << endl;
+                }
 
+                break;
+            }
 
-                    // CASE 4: REFER PATIENT
-                    case 4:
-                    {
-                        cout << "\n========== REFER PATIENT ==========" << endl;
+            // CASE 5: LOGOUT
+            case 5:
+            {
+                doctorloggedin = false;
+                currentpatient = -1;
 
-                        if(currentpatient != -1)
-                        {
-                            cout << "\nPatient Name: "
-                                 << patientnames[currentpatient] << endl;
+                cout << "\nDoctor Logged Out Successfully!" << endl;
 
-                            cout << "Current Department: "
-                                 << patientdepartments[currentpatient] << endl;
+                break;
+            }
 
-                            cout << "\nSelect Department to Refer:" << endl;
+            default:
+            {
+                cout << "\nInvalid Choice! Please Try Again." << endl;
+                break;
+            }
+        }
+    }
 
-                            cout << "1. Cardiology" << endl;
-                            cout << "2. Dentistry" << endl;
-                            cout << "3. Ophthalmology" << endl;
-                            cout << "4. Orthopedics" << endl;
-                            cout << "5. Dermatology" << endl;
-                            cout << "6. ENT" << endl;
-                            cout << "7. Neurology" << endl;
-                            cout << "8. Gastroenterology" << endl;
-                            cout << "9. Urology" << endl;
-                            cout << "10. Psychiatry" << endl;
-                            cout << "11. Gynecology" << endl;
-                            cout << "12. General Medicine" << endl;
-
-                            int referchoice;
-
-                            cout << "\nEnter Department Choice: ";
-                            cin >> referchoice;
-
-                            string referdepartment = "";
-
-                            switch(referchoice)
-                            {
-                                case 1:
-                                    referdepartment = "Cardiology";
-                                    break;
-
-                                case 2:
-                                    referdepartment = "Dentistry";
-                                    break;
-
-                                case 3:
-                                    referdepartment = "Ophthalmology";
-                                    break;
-
-                                case 4:
-                                    referdepartment = "Orthopedics";
-                                    break;
-
-                                case 5:
-                                    referdepartment = "Dermatology";
-                                    break;
-
-                                case 6:
-                                    referdepartment = "ENT";
-                                    break;
-
-                                case 7:
-                                    referdepartment = "Neurology";
-                                    break;
-
-                                case 8:
-                                    referdepartment = "Gastroenterology";
-                                    break;
-
-                                case 9:
-                                    referdepartment = "Urology";
-                                    break;
-
-                                case 10:
-                                    referdepartment = "Psychiatry";
-                                    break;
-
-                                case 11:
-                                    referdepartment = "Gynecology";
-                                    break;
-
-                                case 12:
-                                    referdepartment = "General Medicine";
-                                    break;
-
-                                default:
-                                    cout << "Invalid Department Choice!" << endl;
-                            }
-
-                            if(referdepartment != "")
-                            {
-                                if(referdepartment != patientdepartments[currentpatient])
-                                {
-                                    patientdepartments[currentpatient] = referdepartment;
-
-                                    patientstatuses[currentpatient] = "Waiting";
-
-                                    cout << "\nPatient Referred Successfully!" << endl;
-
-                                    cout << "New Department: "
-                                         << patientdepartments[currentpatient] << endl;
-
-                                    cout << "Patient Status: "
-                                         << patientstatuses[currentpatient] << endl;
-
-                                    currentpatient = -1;
-                                }
-                                else
-                                {
-                                    cout << "Patient is already assigned to this department."
-                                         << endl;
-                                }
-                            }
-                        }
-                        else
-                        {
-                            cout << "No patient is currently called." << endl;
-                            cout << "Please call a patient first." << endl;
-                        }
-
-                        break;
-                    }
-
-
-                    // CASE 5: LOGOUT
-                    case 5:
-                    {
-                        doctorloggedin = false;
-
-                        currentpatient = -1;
-
-                        cout << "\nDoctor Logged Out Successfully!" << endl;
-
-                        break;
-                    }
-
-
-                    // INVALID CHOICE
-                    default:
-                    {
-                        cout << "\nInvalid Choice! Please Try Again." << endl;
-
-                        break;
-                    }
-                }   // doctorchoice switch ka end
-            }       // while(doctorloggedin == true) ka end
-
-            break;
-        }           // main switch ke case 4 ka end
+    break;
+}
 
         // STEP 3: EXIT OPTION
         case 5:
