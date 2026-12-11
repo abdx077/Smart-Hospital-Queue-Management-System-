@@ -446,6 +446,54 @@ while(running == true)          // STEP 2: main menu loop shuru
         cout << "Previous Issue: " << patientissues[foundpatient] << endl;
         cout << "Previous Department: " << patientdepartments[foundpatient] << endl;
         cout << "\nPatient Verification Successful!" << endl;
+   
+        cout << "\n========== NEW VISIT REGISTRATION ==========" << endl;
+
+string newissue;
+
+cin.ignore();
+
+cout << "Enter Your New Complaint: ";
+getline(cin, newissue);
+   cout << "\nSelect Department for New Visit:" << endl;
+
+cout << "1. Cardiology" << endl;
+cout << "2. Dentistry" << endl;
+cout << "3. Ophthalmology" << endl;
+cout << "4. Orthopedics" << endl;
+cout << "5. Dermatology" << endl;
+cout << "6. ENT" << endl;
+cout << "7. Neurology" << endl;
+cout << "8. Gastroenterology" << endl;
+cout << "9. Urology" << endl;
+cout << "10. Psychiatry" << endl;
+cout << "11. Gynecology" << endl;
+cout << "12. General Medicine" << endl;
+
+int newdepartmentchoice;
+string newdepartment = "";
+
+cout << "\nEnter Department Number: ";
+cin >> newdepartmentchoice;
+
+switch(newdepartmentchoice)
+{
+    case 1: newdepartment = "Cardiology"; break;
+    case 2: newdepartment = "Dentistry"; break;
+    case 3: newdepartment = "Ophthalmology"; break;
+    case 4: newdepartment = "Orthopedics"; break;
+    case 5: newdepartment = "Dermatology"; break;
+    case 6: newdepartment = "ENT"; break;
+    case 7: newdepartment = "Neurology"; break;
+    case 8: newdepartment = "Gastroenterology"; break;
+    case 9: newdepartment = "Urology"; break;
+    case 10: newdepartment = "Psychiatry"; break;
+    case 11: newdepartment = "Gynecology"; break;
+    case 12: newdepartment = "General Medicine"; break;
+
+    default:
+        cout << "\nInvalid Department Choice!" << endl;
+}
     }
     else
     {
