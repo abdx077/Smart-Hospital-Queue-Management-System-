@@ -261,6 +261,8 @@ int main()
     cout << "=====================================================================\n";
 
 int choice, age, departmentchoice;
+int visittokens[100];
+int totalvisits = 0;
 
 // arrays 
 string patientnames[100];
@@ -270,6 +272,13 @@ string patientdepartments[100];
 string patientstatuses[100];
 string patientids[100];
 string patientvisitids[100];
+string patientvisitissues[100];
+string patientvisitdepartments[100];
+
+string visitrecordids[100];
+string visitpatientids[100];
+string visitstatuses[100];
+
 
 string doctornames[50];
 string doctorids[50];
@@ -284,12 +293,9 @@ doctornames[1] = "Ali";
 doctorids[1] = "D102";
 doctorpasswords[1] = "xyz123";
 doctordepartments[1] = "Cardiology";
+;
 
-string visitrecordids[100];
-string visitpatientids[100];
-string visitstatuses[100];
 
-int visittokens[100];
 // DOCTOR RECORDS
 
 
@@ -452,7 +458,9 @@ while(running == true)          // STEP 2: main menu loop shuru
 string newissue;
 
 cin.ignore();
-
+string newissue;
+string newdepartment = "";
+int newdepartmentchoice;
 cout << "Enter Your New Complaint: ";
 getline(cin, newissue);
    cout << "\nSelect Department for New Visit:" << endl;
@@ -470,11 +478,57 @@ cout << "10. Psychiatry" << endl;
 cout << "11. Gynecology" << endl;
 cout << "12. General Medicine" << endl;
 
-int newdepartmentchoice;
-string newdepartment = "";
+
 
 cout << "\nEnter Department Number: ";
 cin >> newdepartmentchoice;
+while(newdepartmentchoice < 1 || newdepartmentchoice > 12)
+{
+    cout << "\nInvalid Department Choice!" << endl;
+    cout << "Please Enter Again (1-12): ";
+    cin >> newdepartmentchoice;
+}
+
+// ISKE BAAD SWITCH AAYEGA
+
+
+visitcounter++;
+
+string newvisitid = "V" + to_string(visitcounter);
+
+// SAVE NEW VISIT RECORD
+
+visitrecordids[totalvisits] = newvisitid;
+visitpatientids[totalvisits] = patientids[foundpatient];
+
+patientvisitissues[totalvisits] = newissue;
+patientvisitdepartments[totalvisits] = newdepartment;
+
+visitstatuses[totalvisits] = "Waiting";
+
+// GENERATE TOKEN
+
+int newtoken = 1;
+
+for(int i = 0; i < totalvisits; i++)
+{
+    if(patientvisitdepartments[i] == newdepartment)
+    {
+        newtoken++;
+    }
+}
+
+visittokens[totalvisits] = newtoken;
+
+totalvisits++;
+
+cout << "\nNew Visit Registered Successfully!" << endl;
+cout << "Patient ID: " << patientids[foundpatient] << endl;
+cout << "New Visit ID: " << newvisitid << endl;
+cout << "New Complaint: " << newissue << endl;
+cout << "Department: " << newdepartment << endl;
+cout << "New Token: " << newtoken << endl;
+cout << "Status: Waiting" << endl;
 
 switch(newdepartmentchoice)
 {
@@ -500,7 +554,49 @@ switch(newdepartmentchoice)
         cout << "\nPatient ID Not Found!" << endl;
     }
 
+ 
     break;
+
+
+    // GENERATE NEW VISIT ID
+
+visitcounter++;
+
+string newvisitid = "V" + to_string(visitcounter);
+
+// SAVE NEW VISIT RECORD
+
+visitrecordids[totalvisits] = newvisitid;
+visitpatientids[totalvisits] = patientids[foundpatient];
+
+patientvisitissues[totalvisits] = newissue;
+patientvisitdepartments[totalvisits] = newdepartment;
+
+visitstatuses[totalvisits] = "Waiting";
+
+// GENERATE TOKEN
+
+int newtoken = 1;
+
+for(int i = 0; i < totalvisits; i++)
+{
+    if(patientvisitdepartments[i] == newdepartment)
+    {
+        newtoken++;
+    }
+}
+
+visittokens[totalvisits] = newtoken;
+
+totalvisits++;
+
+cout << "\nNew Visit Registered Successfully!" << endl;
+cout << "Patient ID: " << patientids[foundpatient] << endl;
+cout << "New Visit ID: " << newvisitid << endl;
+cout << "New Complaint: " << newissue << endl;
+cout << "Department: " << newdepartment << endl;
+cout << "New Token: " << newtoken << endl;
+cout << "Status: Waiting" << endl;
 }
 
     
