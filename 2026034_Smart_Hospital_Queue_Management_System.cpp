@@ -3,6 +3,8 @@
 #include <cctype>
 using namespace std;
 
+
+
 void adddoctor(string doctornames[], string doctorids[],
                string doctorpasswords[], string doctordepartments[],
                int &totaldoctors)
@@ -101,9 +103,9 @@ void viewdoctors(string doctornames[], string doctorids[],
         cout << "Doctor Name: " << doctornames[i] << endl;
         cout << "Doctor ID: " << doctorids[i] << endl;
         cout << "Department: " << doctordepartments[i] << endl;
-        cout << "-----------------------------------" << endl;
     }
 }
+
 void searchdoctor(string doctornames[], string doctorids[],
                   string doctordepartments[], int totaldoctors)
 {
@@ -250,12 +252,42 @@ void removedoctor(string doctornames[], string doctorids[],
         cout << "\nDoctor Not Found!" << endl;
     }
 }
+void viewqueue(string departments[], string visitdepartments[],
+               string visitstatuses[], int totalvisits,
+               int averageconsultationtime)
+{
+    cout << "\n========== DEPARTMENT QUEUE STATUS ==========" << endl;
+
+    for(int d = 0; d < 12; d++)
+    {
+        int waitingcount = 0;
+
+        for(int i = 0; i < totalvisits; i++)
+        {
+            if(visitdepartments[i] == departments[d] &&
+               visitstatuses[i] == "Waiting")
+            {
+                waitingcount++;
+            }
+        }
+
+        cout << "\nDepartment: " << departments[d] << endl;
+        cout << "Waiting Patients: " << waitingcount << endl;
+        cout << "Estimated Waiting Time: "
+             << waitingcount * averageconsultationtime
+             << " minutes" << endl;
+    }
+}
+
 void viewvisithistory(string visitrecordids[],
                       string visitpatientids[],
                       string patientvisitissues[],
                       string patientvisitdepartments[],
                       int visittokens[],
                       string visitstatuses[],
+                      string treatment[],
+                      string doctornotes[],
+                      string followup[],
                       int totalvisits)
 {
     string searchid;
@@ -279,6 +311,14 @@ void viewvisithistory(string visitrecordids[],
             cout << "Department: " << patientvisitdepartments[i] << endl;
             cout << "Token Number: " << visittokens[i] << endl;
             cout << "Status: " << visitstatuses[i] << endl;
+
+            if(visitstatuses[i] == "Completed")
+            {
+                cout << "\n========== TREATMENT DETAILS ==========" << endl;
+                cout << "Treatment: " << treatment[i] << endl;
+                cout << "Doctor's Notes: " << doctornotes[i] << endl;
+                cout << "Follow-up Required: " << followup[i] << endl;
+            }
 
             cout << "----------------------------------" << endl;
         }
@@ -313,10 +353,19 @@ string patientids[100];
 string patientvisitids[100];
 string patientvisitissues[100];
 string patientvisitdepartments[100];
+string treatment[100];
+string doctornotes[100];
+string followup[100];
 
 string visitrecordids[100];
 string visitpatientids[100];
 string visitstatuses[100];
+
+string departments[12] = {
+    "Cardiology", "Dentistry", "Ophthalmology", "Orthopedics",
+    "Dermatology", "ENT", "Neurology", "Gastroenterology",
+    "Urology", "Psychiatry", "Gynecology", "General Medicine"
+};
 
 
 string doctornames[50];
@@ -412,11 +461,12 @@ cout << "3. View Patient Visit History" << endl;
 cout << "4. Administration Login" << endl;
 cout << "5. Doctor Login" << endl;
 cout << "6. Exit" << endl;
+cout << "7. View Department Queue Status" << endl;
 
     cout << "Enter Number: ";
     cin >> choice;
 
-    while(choice < 1 || choice > 6)
+    while(choice < 1 || choice > 7)
     {
         cout << "Please Enter Your Choice Again: ";
         cin >> choice;
@@ -567,6 +617,9 @@ case 3:
                      patientvisitdepartments,
                      visittokens,
                      visitstatuses,
+                     treatment,
+                     doctornotes,
+                     followup,
                      totalvisits);
 
     break;
@@ -786,23 +839,55 @@ case 5:
                 }
                 break;
             }
-            case 3:
+           case 3:
+{
+    cout << "\n========== COMPLETE CONSULTATION ==========" << endl;
+
+    if(currentvisit == -1)
+    {
+        cout << "No patient is currently called." << endl;
+    }
+    else
+    {
+        cout << "Patient ID: " << visitpatientids[currentvisit] << endl;
+        cout << "Visit ID: " << visitrecordids[currentvisit] << endl;
+
+        cout << "\n========== ENTER TREATMENT DETAILS ==========" << endl;
+
+        cout << "Enter Treatment Prescribed: ";
+        cin.ignore();
+        getline(cin, treatment[currentvisit]);
+
+        cout << "Enter Doctor's Notes: ";
+        getline(cin, doctornotes[currentvisit]);
+
+        cout << "Is Follow-up Required? (Yes/No): ";
+        cin >> followup[currentvisit];
+
+        visitstatuses[currentvisit] = "Completed";
+
+        for(int i = 0; i < totalpatients; i++)
+        {
+            if(patientids[i] == visitpatientids[currentvisit])
             {
-                cout << "\n========== COMPLETE CONSULTATION ==========" << endl;
-                if(currentvisit == -1) cout << "No patient is currently called." << endl;
-                else
-                {
-                    cout << "Patient ID: " << visitpatientids[currentvisit] << endl;
-                    cout << "Visit ID: " << visitrecordids[currentvisit] << endl;
-                    visitstatuses[currentvisit] = "Completed";
-                    for(int i = 0; i < totalpatients; i++)
-                        if(patientids[i] == visitpatientids[currentvisit]) patientstatuses[i] = "Completed";
-                    cout << "Consultation Completed Successfully!" << endl;
-                    cout << "Visit Status: Completed" << endl;
-                    currentvisit = -1;
-                }
-                break;
+                patientstatuses[i] = "Completed";
             }
+        }
+
+        cout << "\n========== CONSULTATION SUMMARY ==========" << endl;
+        cout << "Treatment: " << treatment[currentvisit] << endl;
+        cout << "Doctor's Notes: " << doctornotes[currentvisit] << endl;
+        cout << "Follow-up Required: " << followup[currentvisit] << endl;
+
+        cout << "\nConsultation Completed Successfully!" << endl;
+        cout << "Visit Status: Completed" << endl;
+
+
+        currentvisit = -1;
+    }
+
+    break;
+}
             case 4:
             {
                 cout << "\n========== REFER PATIENT ==========" << endl;
@@ -859,6 +944,13 @@ case 5:
 
             running = false;
 
+            break;
+        }
+
+        case 7:
+        {
+            viewqueue(departments, patientvisitdepartments, visitstatuses,
+                      totalvisits, averageconsultationtime);
             break;
         }
     }               // main switch(choice) ka end
