@@ -480,11 +480,34 @@ cout << "7. View Department Queue Status" << endl;
             cin.ignore();
             getline(cin, name);
 
-            cout << "Please Enter Your Gender: ";
-            cin >> gender;
+          do
+{
+    cout << "Please Enter Your Gender (Male/Female/Other): ";
+    cin >> gender;
 
-            cout << "Please Enter Your Age: ";
-            cin >> age;
+    if(gender != "Male" && gender != "Female" &&
+       gender != "Other" && gender != "male" &&
+       gender != "female" && gender != "other")
+    {
+        cout << "Invalid Gender! Please enter Male, Female, or Other." << endl;
+    }
+
+} while(gender != "Male" && gender != "Female" &&
+        gender != "Other" && gender != "male" &&
+        gender != "female" && gender != "other");
+
+
+do
+{
+    cout << "Please Enter Your Age: ";
+    cin >> age;
+
+    if(age < 1 || age > 120)
+    {
+        cout << "Invalid Age! Please enter age between 1 and 120." << endl;
+    }
+
+} while(age < 1 || age > 120);
 
             cout << "Please Enter What Issue You Are Facing: ";
             cin.ignore();
