@@ -7,9 +7,34 @@ using namespace std;
 
 
 
+string getdepartment(string departments[])
+{
+    cout << "\nSelect Department:" << endl;
+    for(int i = 0; i < 12; i++)
+        cout << i + 1 << ". " << departments[i] << endl;
+
+    int choice;
+    cout << "Enter Department Number: ";
+    cin >> choice;
+
+    if(choice < 1 || choice > 12)
+    {
+        cout << "Invalid Department!" << endl;
+        return "";
+    }
+    return departments[choice - 1];
+}
+
+int finddoctor(string doctorids[], int totaldoctors, string id)
+{
+    for(int i = 0; i < totaldoctors; i++)
+        if(doctorids[i] == id) return i;
+    return -1;
+}
+
 void adddoctor(string doctornames[], string doctorids[],
                string doctorpasswords[], string doctordepartments[],
-               int &totaldoctors)
+               string departments[], int &totaldoctors)
 {
     if(totaldoctors >= 100)
     {
@@ -47,37 +72,8 @@ void adddoctor(string doctornames[], string doctorids[],
     cout << "Enter Doctor Password: ";
     cin >> newpassword;
 
-    cout << "\nSelect Department:" << endl;
-    cout << "1. Cardiology\n2. Dentistry\n3. Ophthalmology\n";
-    cout << "4. Orthopedics\n5. Dermatology\n6. ENT\n";
-    cout << "7. Neurology\n8. Gastroenterology\n9. Urology\n";
-    cout << "10. Psychiatry\n11. Gynecology\n12. General Medicine\n";
-
-    int departmentchoice;
-    string newdepartment = "";
-
-    cout << "\nEnter Department Number: ";
-    cin >> departmentchoice;
-
-    switch(departmentchoice)
-    {
-        case 1: newdepartment = "Cardiology"; break;
-        case 2: newdepartment = "Dentistry"; break;
-        case 3: newdepartment = "Ophthalmology"; break;
-        case 4: newdepartment = "Orthopedics"; break;
-        case 5: newdepartment = "Dermatology"; break;
-        case 6: newdepartment = "ENT"; break;
-        case 7: newdepartment = "Neurology"; break;
-        case 8: newdepartment = "Gastroenterology"; break;
-        case 9: newdepartment = "Urology"; break;
-        case 10: newdepartment = "Psychiatry"; break;
-        case 11: newdepartment = "Gynecology"; break;
-        case 12: newdepartment = "General Medicine"; break;
-
-        default:
-            cout << "\nInvalid Department!" << endl;
-            return;
-    }
+    string newdepartment = getdepartment(departments);
+    if(newdepartment == "") return;
 
     doctornames[totaldoctors] = newname;
     doctorids[totaldoctors] = newid;
@@ -112,20 +108,10 @@ void searchdoctor(string doctornames[], string doctorids[],
                   string doctordepartments[], int totaldoctors)
 {
     string searchid;
-    int found = -1;
-
     cout << "\n========== SEARCH DOCTOR ==========" << endl;
     cout << "Enter Doctor ID: ";
     cin >> searchid;
-
-    for(int i = 0; i < totaldoctors; i++)
-    {
-        if(doctorids[i] == searchid)
-        {
-            found = i;
-            break;
-        }
-    }
+    int found = finddoctor(doctorids, totaldoctors, searchid);
 
     if(found != -1)
     {
@@ -141,23 +127,13 @@ void searchdoctor(string doctornames[], string doctorids[],
 }
 void updatedoctor(string doctornames[], string doctorids[],
                   string doctorpasswords[], string doctordepartments[],
-                  int totaldoctors)
+                  string departments[], int totaldoctors)
 {
     string searchid;
-    int found = -1;
-
     cout << "\n========== UPDATE DOCTOR ==========" << endl;
     cout << "Enter Doctor ID: ";
     cin >> searchid;
-
-    for(int i = 0; i < totaldoctors; i++)
-    {
-        if(doctorids[i] == searchid)
-        {
-            found = i;
-            break;
-        }
-    }
+    int found = finddoctor(doctorids, totaldoctors, searchid);
 
     if(found != -1)
     {
@@ -173,35 +149,9 @@ void updatedoctor(string doctornames[], string doctorids[],
         cout << "Enter New Password: ";
         cin >> doctorpasswords[found];
 
-        cout << "\nSelect New Department:" << endl;
-        cout << "1. Cardiology\n2. Dentistry\n3. Ophthalmology\n";
-        cout << "4. Orthopedics\n5. Dermatology\n6. ENT\n";
-        cout << "7. Neurology\n8. Gastroenterology\n9. Urology\n";
-        cout << "10. Psychiatry\n11. Gynecology\n12. General Medicine\n";
-
-        int choice;
-        cout << "\nEnter Department Number: ";
-        cin >> choice;
-
-        switch(choice)
-        {
-            case 1: doctordepartments[found] = "Cardiology"; break;
-            case 2: doctordepartments[found] = "Dentistry"; break;
-            case 3: doctordepartments[found] = "Ophthalmology"; break;
-            case 4: doctordepartments[found] = "Orthopedics"; break;
-            case 5: doctordepartments[found] = "Dermatology"; break;
-            case 6: doctordepartments[found] = "ENT"; break;
-            case 7: doctordepartments[found] = "Neurology"; break;
-            case 8: doctordepartments[found] = "Gastroenterology"; break;
-            case 9: doctordepartments[found] = "Urology"; break;
-            case 10: doctordepartments[found] = "Psychiatry"; break;
-            case 11: doctordepartments[found] = "Gynecology"; break;
-            case 12: doctordepartments[found] = "General Medicine"; break;
-
-            default:
-                cout << "\nInvalid Department Choice!" << endl;
-                return;
-        }
+        string newdepartment = getdepartment(departments);
+        if(newdepartment == "") return;
+        doctordepartments[found] = newdepartment;
 
         cout << "\nDoctor Details Updated Successfully!" << endl;
     }
@@ -215,23 +165,10 @@ void removedoctor(string doctornames[], string doctorids[],
                   int &totaldoctors)
 {
     string searchid;
-    int found = -1;
-
     cout << "\n========== REMOVE DOCTOR ==========" << endl;
-
     cout << "Enter Doctor ID: ";
     cin >> searchid;
-
-    // SEARCH DOCTOR
-
-    for(int i = 0; i < totaldoctors; i++)
-    {
-        if(doctorids[i] == searchid)
-        {
-            found = i;
-            break;
-        }
-    }
+    int found = finddoctor(doctorids, totaldoctors, searchid);
 
     if(found != -1)
     {
@@ -256,27 +193,30 @@ void removedoctor(string doctornames[], string doctorids[],
 }
 void viewqueue(string departments[], string visitdepartments[],
                string visitstatuses[], int totalvisits,
-               int averageconsultationtime)
+               int averageconsultationtime, int departmentstats[][2])
 {
     cout << "\n========== DEPARTMENT QUEUE STATUS ==========" << endl;
 
     for(int d = 0; d < 12; d++)
     {
-        int waitingcount = 0;
+        departmentstats[d][0] = 0; // Waiting patients
+        departmentstats[d][1] = 0; // Total visits
 
         for(int i = 0; i < totalvisits; i++)
         {
-            if(visitdepartments[i] == departments[d] &&
-               visitstatuses[i] == "Waiting")
+            if(visitdepartments[i] == departments[d])
             {
-                waitingcount++;
+                departmentstats[d][1]++;
+                if(visitstatuses[i] == "Waiting")
+                    departmentstats[d][0]++;
             }
         }
 
         cout << "\nDepartment: " << departments[d] << endl;
-        cout << "Waiting Patients: " << waitingcount << endl;
+        cout << "Waiting Patients: " << departmentstats[d][0] << endl;
+        cout << "Total Visits: " << departmentstats[d][1] << endl;
         cout << "Estimated Waiting Time: "
-             << waitingcount * averageconsultationtime
+             << departmentstats[d][0] * averageconsultationtime
              << " minutes" << endl;
     }
 }
@@ -678,6 +618,8 @@ string departments[12] = {
     "Urology", "Psychiatry", "Gynecology", "General Medicine"
 };
 
+int departmentstats[12][2] = {}; // [department][waiting/total visits]
+
 
 string doctornames[100];
 string doctorids[100];
@@ -692,10 +634,8 @@ doctornames[1] = "Ali";
 doctorids[1] = "D102";
 doctorpasswords[1] = "xyz123";
 doctordepartments[1] = "Cardiology";
-;
        string newissue;
 string newdepartment = "";
-int newdepartmentchoice;
 
 // DOCTOR RECORDS
 
@@ -927,34 +867,8 @@ cout << "7. View Department Queue Status" << endl;
         cout << "Enter Your New Complaint: ";
         getline(cin, newissue);
 
-        cout << "\nSelect Department for New Visit:" << endl;
-        cout << "1. Cardiology\n2. Dentistry\n3. Ophthalmology\n4. Orthopedics\n";
-        cout << "5. Dermatology\n6. ENT\n7. Neurology\n8. Gastroenterology\n";
-        cout << "9. Urology\n10. Psychiatry\n11. Gynecology\n12. General Medicine\n";
-        cout << "Enter Department Number: ";
-        cin >> newdepartmentchoice;
-
-        while(newdepartmentchoice < 1 || newdepartmentchoice > 12)
-        {
-            cout << "Invalid Department Choice. Enter 1-12: ";
-            cin >> newdepartmentchoice;
-        }
-
-        switch(newdepartmentchoice)
-        {
-            case 1: newdepartment = "Cardiology"; break;
-            case 2: newdepartment = "Dentistry"; break;
-            case 3: newdepartment = "Ophthalmology"; break;
-            case 4: newdepartment = "Orthopedics"; break;
-            case 5: newdepartment = "Dermatology"; break;
-            case 6: newdepartment = "ENT"; break;
-            case 7: newdepartment = "Neurology"; break;
-            case 8: newdepartment = "Gastroenterology"; break;
-            case 9: newdepartment = "Urology"; break;
-            case 10: newdepartment = "Psychiatry"; break;
-            case 11: newdepartment = "Gynecology"; break;
-            case 12: newdepartment = "General Medicine"; break;
-        }
+        newdepartment = getdepartment(departments);
+        if(newdepartment == "") break;
 
         if(totalvisits >= 100)
         {
@@ -1053,7 +967,7 @@ do
     {
         case 1:
             adddoctor(doctornames, doctorids, doctorpasswords,
-                      doctordepartments, totaldoctors);
+                      doctordepartments, departments, totaldoctors);
             break;
 
         case 2:
@@ -1068,7 +982,7 @@ do
 
         case 4:
             updatedoctor(doctornames, doctorids, doctorpasswords,
-                         doctordepartments, totaldoctors);
+                         doctordepartments, departments, totaldoctors);
             break;
 
         case 5:
@@ -1296,19 +1210,7 @@ case 5:
             {
                 cout << "\n========== REFER PATIENT ==========" << endl;
                 if(currentvisit == -1) { cout << "No patient is currently called." << endl; break; }
-                cout << "1. Cardiology\n2. Dentistry\n3. Ophthalmology\n4. Orthopedics\n5. Dermatology\n6. ENT\n7. Neurology\n8. Gastroenterology\n9. Urology\n10. Psychiatry\n11. Gynecology\n12. General Medicine\n";
-                int referchoice; string referdepartment = "";
-                cout << "Enter Department Choice: "; cin >> referchoice;
-                switch(referchoice)
-                {
-                    case 1: referdepartment="Cardiology"; break; case 2: referdepartment="Dentistry"; break;
-                    case 3: referdepartment="Ophthalmology"; break; case 4: referdepartment="Orthopedics"; break;
-                    case 5: referdepartment="Dermatology"; break; case 6: referdepartment="ENT"; break;
-                    case 7: referdepartment="Neurology"; break; case 8: referdepartment="Gastroenterology"; break;
-                    case 9: referdepartment="Urology"; break; case 10: referdepartment="Psychiatry"; break;
-                    case 11: referdepartment="Gynecology"; break; case 12: referdepartment="General Medicine"; break;
-                    default: cout << "Invalid Department Choice!" << endl;
-                }
+                string referdepartment = getdepartment(departments);
                 if(referdepartment != "")
                 {
                     if(referdepartment == patientvisitdepartments[currentvisit]) cout << "Patient is already assigned to this department." << endl;
@@ -1360,7 +1262,7 @@ case 5:
         case 7:
         {
             viewqueue(departments, patientvisitdepartments, visitstatuses,
-                      totalvisits, averageconsultationtime);
+                      totalvisits, averageconsultationtime, departmentstats);
             break;
         }
     }               // main switch(choice) ka end
@@ -1864,45 +1766,8 @@ case 5:
 
                 case 2:
 
-                    cout << "\n========== SELECT NEW DEPARTMENT ==========" << endl;
-                    cout << "1. Cardiology" << endl;
-                    cout << "2. Dentistry" << endl;
-                    cout << "3. Ophthalmology" << endl;
-                    cout << "4. Orthopedics" << endl;
-                    cout << "5. Dermatology" << endl;
-                    cout << "6. ENT" << endl;
-                    cout << "7. Neurology" << endl;
-                    cout << "8. Gastroenterology" << endl;
-                    cout << "9. Urology" << endl;
-                    cout << "10. Psychiatry" << endl;
-                    cout << "11. Gynecology" << endl;
-                    cout << "12. General Medicine" << endl;
-
-                    cout << "\nEnter Department Number: ";
-                    cin >> departmentchoice;
-
-                    while(departmentchoice < 1 || departmentchoice > 12)
-                    {
-                        cout << "Invalid Department Choice! Try again: ";
-                        cin >> departmentchoice;
-                    }
-
-                    switch(departmentchoice)
-                    {
-                        case 1: confirmedDepartment = "Cardiology"; break;
-                        case 2: confirmedDepartment = "Dentistry"; break;
-                        case 3: confirmedDepartment = "Ophthalmology"; break;
-                        case 4: confirmedDepartment = "Orthopedics"; break;
-                        case 5: confirmedDepartment = "Dermatology"; break;
-                        case 6: confirmedDepartment = "ENT"; break;
-                        case 7: confirmedDepartment = "Neurology"; break;
-                        case 8: confirmedDepartment = "Gastroenterology"; break;
-                        case 9: confirmedDepartment = "Urology"; break;
-                        case 10: confirmedDepartment = "Psychiatry"; break;
-                        case 11: confirmedDepartment = "Gynecology"; break;
-                        case 12: confirmedDepartment = "General Medicine"; break;
-                    }
-
+                    confirmedDepartment = getdepartment(departments);
+                    if(confirmedDepartment == "") break;
                     cout << "Department Changed Successfully!" << endl;
                     cout << "Confirmed Department: "
                          << confirmedDepartment << endl;
