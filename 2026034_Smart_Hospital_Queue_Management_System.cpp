@@ -11,7 +11,7 @@ void adddoctor(string doctornames[], string doctorids[],
                string doctorpasswords[], string doctordepartments[],
                int &totaldoctors)
 {
-    if(totaldoctors >= 50)
+    if(totaldoctors >= 100)
     {
         cout << "\nDoctor Limit Reached!" << endl;
         return;
@@ -564,7 +564,7 @@ void loaddoctorrecords(string doctornames[], string doctorids[],
     int saveddoctors = 0;
     if(doctorfile >> saveddoctors)
     {
-        if(saveddoctors > 50) saveddoctors = 50;
+        if(saveddoctors > 100) saveddoctors = 100;
         totaldoctors = 0;
         for(int i = 0; i < saveddoctors; i++)
         {
@@ -577,6 +577,68 @@ void loaddoctorrecords(string doctornames[], string doctorids[],
         }
     }
     doctorfile.close();
+}
+
+
+void whatifdoctor(string departments[], string doctordepartments[],
+                  int totaldoctors, string visitdepartments[],
+                  string visitstatuses[], int totalvisits,
+                  int averageconsultationtime)
+{
+    cout << "\n========== WHAT-IF DOCTOR SIMULATION ==========" << endl;
+    cout << "Select Department:" << endl;
+
+    for(int i = 0; i < 12; i++)
+        cout << i + 1 << ". " << departments[i] << endl;
+
+    int choice;
+    cout << "Enter Department Number: ";
+    cin >> choice;
+
+    if(choice < 1 || choice > 12)
+    {
+        cout << "Invalid Department Choice!" << endl;
+        return;
+    }
+
+    string selecteddepartment = departments[choice - 1];
+    int currentdoctors = 0;
+    int waitingcount = 0;
+
+    for(int i = 0; i < totaldoctors; i++)
+        if(doctordepartments[i] == selecteddepartment)
+            currentdoctors++;
+
+    for(int i = 0; i < totalvisits; i++)
+        if(visitdepartments[i] == selecteddepartment &&
+           visitstatuses[i] == "Waiting")
+            waitingcount++;
+
+    cout << "\nDepartment: " << selecteddepartment << endl;
+    cout << "Current Doctors: " << currentdoctors << endl;
+    cout << "Waiting Patients: " << waitingcount << endl;
+
+    if(currentdoctors == 0)
+    {
+        cout << "Current waiting time cannot be estimated because no doctor is registered." << endl;
+        cout << "With one additional doctor, estimated waiting time: "
+             << waitingcount * averageconsultationtime << " minutes" << endl;
+    }
+    else
+    {
+        int currenttime = ((waitingcount + currentdoctors - 1) / currentdoctors)
+                          * averageconsultationtime;
+        int newtime = ((waitingcount + currentdoctors) / (currentdoctors + 1))
+                      * averageconsultationtime;
+
+        cout << "Estimated Waiting Time Now: " << currenttime << " minutes" << endl;
+        cout << "Estimated Waiting Time With One More Doctor: "
+             << newtime << " minutes" << endl;
+        cout << "Estimated Time Saved: " << currenttime - newtime
+             << " minutes" << endl;
+    }
+
+    cout << "\nSimulation only: no doctor or patient records were changed." << endl;
 }
 
 int main()
@@ -617,10 +679,10 @@ string departments[12] = {
 };
 
 
-string doctornames[50];
-string doctorids[50];
-string doctorpasswords[50];
-string doctordepartments[50];
+string doctornames[100];
+string doctorids[100];
+string doctorpasswords[100];
+string doctordepartments[100];
 doctornames[0] = "Ahmed";
 doctorids[0] = "D101";
 doctorpasswords[0] = "abc123";
@@ -982,6 +1044,7 @@ do
     cout << "4. Update Doctor" << endl;
     cout << "5. Remove Doctor" << endl;
     cout << "6. Logout" << endl;
+    cout << "7. What-If Doctor Simulation" << endl;
 
     cout << "\nEnter Your Choice: ";
     cin >> adminchoice;
@@ -1015,6 +1078,12 @@ do
 
         case 6:
             cout << "\nAdmin Logged Out Successfully!" << endl;
+            break;
+
+        case 7:
+            whatifdoctor(departments, doctordepartments, totaldoctors,
+                         patientvisitdepartments, visitstatuses, totalvisits,
+                         averageconsultationtime);
             break;
 
         default:

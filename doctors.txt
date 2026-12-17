@@ -1,0 +1,3 @@
+2
+"Ahmed" "D101" "abc123" "Cardiology"
+"Ali" "D102" "xyz123" "Cardiology"
