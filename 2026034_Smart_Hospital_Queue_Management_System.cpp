@@ -1,12 +1,13 @@
 #include <iostream>
 #include <string>
 #include <cctype>
+#include <fstream>
+#include <iomanip>
 using namespace std;
 
 
 
-void adddoctor(string doctornames[], string
-     doctorids[],
+void adddoctor(string doctornames[], string doctorids[],
                string doctorpasswords[], string doctordepartments[],
                int &totaldoctors)
 {
@@ -255,34 +256,27 @@ void removedoctor(string doctornames[], string doctorids[],
 }
 void viewqueue(string departments[], string visitdepartments[],
                string visitstatuses[], int totalvisits,
-               int averageconsultationtime,
-               int departmentqueue[][2])
+               int averageconsultationtime)
 {
     cout << "\n========== DEPARTMENT QUEUE STATUS ==========" << endl;
 
     for(int d = 0; d < 12; d++)
     {
-        departmentqueue[d][0] = 0;
-        departmentqueue[d][1] = 0;
+        int waitingcount = 0;
 
         for(int i = 0; i < totalvisits; i++)
         {
-            if(visitdepartments[i] == departments[d])
+            if(visitdepartments[i] == departments[d] &&
+               visitstatuses[i] == "Waiting")
             {
-                if(visitstatuses[i] == "Waiting")
-                    departmentqueue[d][0]++;
-
-                else if(visitstatuses[i] == "Completed")
-                    departmentqueue[d][1]++;
+                waitingcount++;
             }
         }
 
         cout << "\nDepartment: " << departments[d] << endl;
-        cout << "Waiting: " << departmentqueue[d][0] << endl;
-        cout << "Completed: " << departmentqueue[d][1] << endl;
-
-        cout << "Waiting Time: "
-             << departmentqueue[d][0] * averageconsultationtime
+        cout << "Waiting Patients: " << waitingcount << endl;
+        cout << "Estimated Waiting Time: "
+             << waitingcount * averageconsultationtime
              << " minutes" << endl;
     }
 }
@@ -336,6 +330,253 @@ void viewvisithistory(string visitrecordids[],
     {
         cout << "\nNo Visit History Found!" << endl;
     }
+}
+
+void displaypatientdetails(string *patientnames, string *patientgenders,
+                           int *patientages, string *patientissues,
+                           string *patientdepartments, string *patientids,
+                           int index)
+{
+    cout << "Patient ID: " << patientids[index] << endl;
+    cout << "Patient Name: " << patientnames[index] << endl;
+    cout << "Gender: " << patientgenders[index] << endl;
+    cout << "Age: " << patientages[index] << endl;
+    cout << "Previous Issue: " << patientissues[index] << endl;
+    cout << "Previous Department: " << patientdepartments[index] << endl;
+} 
+void updatepatientage(int *patientages, string *patientids, int totalpatients)
+{
+    string searchid;
+    int newage;
+    bool found = false;
+
+    cout << "\nEnter Patient ID: ";
+    cin >> searchid;
+
+    for (int i = 0; i < totalpatients; i++)
+    {
+        if (patientids[i] == searchid)
+        {
+            cout << "Current Age: " << patientages[i] << endl;
+
+            cout << "Enter New Age: ";
+            cin >> newage;
+
+            if (newage > 0 && newage <= 120)
+            {
+                patientages[i] = newage;
+
+                cout << "\nPatient Age Updated Successfully!" << endl;
+            }
+            else
+            {
+                cout << "\nInvalid Age!" << endl;
+            }
+
+            found = true;
+            break;
+        }
+    }
+
+    if (!found)
+    {
+        cout << "\nPatient Not Found!" << endl;
+    }
+}
+
+int searchpatientrecursive(string patientids[], string searchid, int index, int totalpatients)
+{
+    // Base Case: All registered patients have been checked.
+    if(index >= totalpatients)
+    {
+        return -1;
+    }
+
+    // If the current patient ID matches, return its index.
+    if(patientids[index] == searchid)
+    {
+        return index;
+    }
+
+    // Recursive Call: Check the next patient.
+    return searchpatientrecursive(patientids, searchid, index + 1, totalpatients);
+}
+
+
+// FILE HANDLING: SAVE AND LOAD PATIENT, VISIT, AND DOCTOR RECORDS
+void savepatientdata(string patientnames[], string patientgenders[],
+                     int patientages[], string patientissues[],
+                     string patientdepartments[], string patientstatuses[],
+                     string patientids[], int totalpatients,
+                     string visitrecordids[], string visitpatientids[],
+                     string patientvisitissues[], string patientvisitdepartments[],
+                     int visittokens[], string visitstatuses[],
+                     string treatment[], string doctornotes[], string followup[],
+                     int totalvisits)
+{
+    ofstream patientfile("patients.txt", ios::out | ios::trunc);
+    if(!patientfile.is_open())
+    {
+        cout << "Could not save patient records!" << endl;
+        return;
+    }
+
+    patientfile << totalpatients << endl;
+    for(int i = 0; i < totalpatients; i++)
+    {
+        patientfile << quoted(patientnames[i]) << ' '
+                    << quoted(patientgenders[i]) << ' '
+                    << patientages[i] << ' '
+                    << quoted(patientissues[i]) << ' '
+                    << quoted(patientdepartments[i]) << ' '
+                    << quoted(patientstatuses[i]) << ' '
+                    << quoted(patientids[i]) << endl;
+    }
+    patientfile.close();
+
+    ofstream visitfile("visits.txt", ios::out | ios::trunc);
+    if(!visitfile.is_open())
+    {
+        cout << "Could not save visit records!" << endl;
+        return;
+    }
+
+    visitfile << totalvisits << endl;
+    for(int i = 0; i < totalvisits; i++)
+    {
+        visitfile << quoted(visitrecordids[i]) << ' '
+                  << quoted(visitpatientids[i]) << ' '
+                  << quoted(patientvisitissues[i]) << ' '
+                  << quoted(patientvisitdepartments[i]) << ' '
+                  << visittokens[i] << ' '
+                  << quoted(visitstatuses[i]) << ' '
+                  << quoted(treatment[i]) << ' '
+                  << quoted(doctornotes[i]) << ' '
+                  << quoted(followup[i]) << endl;
+    }
+    visitfile.close();
+}
+
+void loadpatientdata(string patientnames[], string patientgenders[],
+                     int patientages[], string patientissues[],
+                     string patientdepartments[], string patientstatuses[],
+                     string patientids[], int &totalpatients,
+                     string visitrecordids[], string visitpatientids[],
+                     string patientvisitissues[], string patientvisitdepartments[],
+                     int visittokens[], string visitstatuses[],
+                     string treatment[], string doctornotes[], string followup[],
+                     int &totalvisits, int &patientcounter, int &visitcounter)
+{
+    ifstream patientfile("patients.txt");
+    if(patientfile.is_open())
+    {
+        int savedpatients = 0;
+        if(patientfile >> savedpatients)
+        {
+            if(savedpatients > 100) savedpatients = 100;
+            totalpatients = 0;
+            for(int i = 0; i < savedpatients; i++)
+            {
+                if(patientfile >> quoted(patientnames[i])
+                               >> quoted(patientgenders[i])
+                               >> patientages[i]
+                               >> quoted(patientissues[i])
+                               >> quoted(patientdepartments[i])
+                               >> quoted(patientstatuses[i])
+                               >> quoted(patientids[i]))
+                {
+                    totalpatients++;
+                    if(patientids[i].length() > 1 && patientids[i][0] == 'P')
+                    {
+                        int idnumber = stoi(patientids[i].substr(1));
+                        if(idnumber > patientcounter) patientcounter = idnumber;
+                    }
+                }
+                else break;
+            }
+        }
+        patientfile.close();
+    }
+
+    ifstream visitfile("visits.txt");
+    if(visitfile.is_open())
+    {
+        int savedvisits = 0;
+        if(visitfile >> savedvisits)
+        {
+            if(savedvisits > 100) savedvisits = 100;
+            totalvisits = 0;
+            for(int i = 0; i < savedvisits; i++)
+            {
+                if(visitfile >> quoted(visitrecordids[i])
+                             >> quoted(visitpatientids[i])
+                             >> quoted(patientvisitissues[i])
+                             >> quoted(patientvisitdepartments[i])
+                             >> visittokens[i]
+                             >> quoted(visitstatuses[i])
+                             >> quoted(treatment[i])
+                             >> quoted(doctornotes[i])
+                             >> quoted(followup[i]))
+                {
+                    totalvisits++;
+                    if(visitrecordids[i].length() > 1 && visitrecordids[i][0] == 'V')
+                    {
+                        int idnumber = stoi(visitrecordids[i].substr(1));
+                        if(idnumber > visitcounter) visitcounter = idnumber;
+                    }
+                }
+                else break;
+            }
+        }
+        visitfile.close();
+    }
+}
+
+void savedoctorrecords(string doctornames[], string doctorids[],
+                       string doctorpasswords[], string doctordepartments[],
+                       int totaldoctors)
+{
+    ofstream doctorfile("doctors.txt", ios::out | ios::trunc);
+    if(!doctorfile.is_open())
+    {
+        cout << "Could not save doctor records!" << endl;
+        return;
+    }
+
+    doctorfile << totaldoctors << endl;
+    for(int i = 0; i < totaldoctors; i++)
+    {
+        doctorfile << quoted(doctornames[i]) << ' '
+                   << quoted(doctorids[i]) << ' '
+                   << quoted(doctorpasswords[i]) << ' '
+                   << quoted(doctordepartments[i]) << endl;
+    }
+    doctorfile.close();
+}
+
+void loaddoctorrecords(string doctornames[], string doctorids[],
+                       string doctorpasswords[], string doctordepartments[],
+                       int &totaldoctors)
+{
+    ifstream doctorfile("doctors.txt");
+    if(!doctorfile.is_open()) return;
+
+    int saveddoctors = 0;
+    if(doctorfile >> saveddoctors)
+    {
+        if(saveddoctors > 50) saveddoctors = 50;
+        totaldoctors = 0;
+        for(int i = 0; i < saveddoctors; i++)
+        {
+            if(doctorfile >> quoted(doctornames[i])
+                          >> quoted(doctorids[i])
+                          >> quoted(doctorpasswords[i])
+                          >> quoted(doctordepartments[i]))
+                totaldoctors++;
+            else break;
+        }
+    }
+    doctorfile.close();
 }
 
 int main()
@@ -396,7 +637,7 @@ int newdepartmentchoice;
 
 // DOCTOR RECORDS
 
-int departmentqueue[12][2] = {0};
+
 
 int totaldoctors = 2;
 
@@ -460,6 +701,36 @@ int currentvisit = -1;
 bool patientPending = false;
 bool running = true;            // STEP 1: main loop ka variable
 
+// LOAD SAVED RECORDS WHEN THE PROGRAM STARTS
+loadpatientdata(patientnames, patientgenders, patientages, patientissues,
+                patientdepartments, patientstatuses, patientids, totalpatients,
+                visitrecordids, visitpatientids, patientvisitissues,
+                patientvisitdepartments, visittokens, visitstatuses,
+                treatment, doctornotes, followup, totalvisits,
+                patientcounter, visitcounter);
+loaddoctorrecords(doctornames, doctorids, doctorpasswords,
+                  doctordepartments, totaldoctors);
+
+// Restore department token counters from the saved visit records.
+for(int i = 0; i < totalvisits; i++)
+{
+    if(patientvisitdepartments[i] == "Cardiology" && visittokens[i] > patienttoken) patienttoken = visittokens[i];
+    else if(patientvisitdepartments[i] == "Dentistry" && visittokens[i] > patienttoken) patienttoken = visittokens[i];
+    else if(patientvisitdepartments[i] == "Ophthalmology" && visittokens[i] > ophthalmologytoken) ophthalmologytoken = visittokens[i];
+    else if(patientvisitdepartments[i] == "Orthopedics" && visittokens[i] > orthopedicstoken) orthopedicstoken = visittokens[i];
+    else if(patientvisitdepartments[i] == "Dermatology" && visittokens[i] > dermatologytoken) dermatologytoken = visittokens[i];
+    else if(patientvisitdepartments[i] == "ENT" && visittokens[i] > enttoken) enttoken = visittokens[i];
+    else if(patientvisitdepartments[i] == "Neurology" && visittokens[i] > neurologytoken) neurologytoken = visittokens[i];
+    else if(patientvisitdepartments[i] == "Gastroenterology" && visittokens[i] > gastroenterologytoken) gastroenterologytoken = visittokens[i];
+    else if(patientvisitdepartments[i] == "Urology" && visittokens[i] > urologytoken) urologytoken = visittokens[i];
+    else if(patientvisitdepartments[i] == "Psychiatry" && visittokens[i] > psychiatrytoken) psychiatrytoken = visittokens[i];
+    else if(patientvisitdepartments[i] == "Gynecology" && visittokens[i] > gynecologytoken) gynecologytoken = visittokens[i];
+    else if(patientvisitdepartments[i] == "General Medicine" && visittokens[i] > generalmedicinetoken) generalmedicinetoken = visittokens[i];
+}
+
+cout << "Saved records loaded: " << totalpatients << " patients, "
+     << totalvisits << " visits, and " << totaldoctors << " doctors." << endl;
+
 while(running == true)          // STEP 2: main menu loop shuru
 {
     // MAIN MENU
@@ -484,38 +755,28 @@ cout << "7. View Department Queue Status" << endl;
     {
         case 1:
 
+            // CHECK PATIENT AND VISIT ARRAY CAPACITY
+            if(totalpatients >= 100)
+            {
+                cout << "Patient record limit reached!" << endl;
+                break;
+            }
+
+            if(totalvisits >= 100)
+            {
+                cout << "Visit record limit reached!" << endl;
+                break;
+            }
+
             cout << "Please Enter Your Full Name: ";
             cin.ignore();
             getline(cin, name);
 
-          do
-{
-    cout << "Please Enter Your Gender (Male/Female/Other): ";
-    cin >> gender;
+            cout << "Please Enter Your Gender: ";
+            cin >> gender;
 
-    if(gender != "Male" && gender != "Female" &&
-       gender != "Other" && gender != "male" &&
-       gender != "female" && gender != "other")
-    {
-        cout << "Invalid Gender! Please enter Male, Female, or Other." << endl;
-    }
-
-} while(gender != "Male" && gender != "Female" &&
-        gender != "Other" && gender != "male" &&
-        gender != "female" && gender != "other");
-
-
-do
-{
-    cout << "Please Enter Your Age: ";
-    cin >> age;
-
-    if(age < 1 || age > 120)
-    {
-        cout << "Invalid Age! Please enter age between 1 and 120." << endl;
-    }
-
-} while(age < 1 || age > 120);
+            cout << "Please Enter Your Age: ";
+            cin >> age;
 
             cout << "Please Enter What Issue You Are Facing: ";
             cin.ignore();
@@ -540,6 +801,60 @@ do
 
      case 2:
 {
+    // RECEPTIONIST LOGIN FOR OLD PATIENTS
+    cout << "\n========== RECEPTIONIST LOGIN ==========" << endl;
+
+    cout << "Please Enter Your User ID: ";
+    cin >> RID;
+
+    while(RID != correctRID)
+    {
+        cout << "Invalid ID. Please enter your ID again: ";
+        cin >> RID;
+    }
+
+    cout << "Please Enter Your Password: ";
+    cin >> RPassword;
+
+    while(RPassword != correctRPassword)
+    {
+        cout << "Invalid Password. Please enter your password again: ";
+        cin >> RPassword;
+    }
+
+    if(RID == correctRID && RPassword == correctRPassword)
+    {
+        cout << "\nReceptionist Login Successful!" << endl;
+
+        int updatechoice;
+
+        cout << "\nDo you want to update a patient's age?" << endl;
+        cout << "1. Yes" << endl;
+        cout << "2. No" << endl;
+        cout << "Enter your choice: ";
+        cin >> updatechoice;
+
+        while(updatechoice < 1 || updatechoice > 2)
+        {
+            cout << "Invalid Choice! Enter 1 or 2: ";
+            cin >> updatechoice;
+        }
+
+        if(updatechoice == 1)
+        {
+            updatepatientage(patientages, patientids, totalpatients);
+            savepatientdata(patientnames, patientgenders, patientages, patientissues,
+                            patientdepartments, patientstatuses, patientids, totalpatients,
+                            visitrecordids, visitpatientids, patientvisitissues,
+                            patientvisitdepartments, visittokens, visitstatuses,
+                            treatment, doctornotes, followup, totalvisits);
+        }
+        else
+        {
+            cout << "\nContinuing to Old Patient Registration..." << endl;
+        }
+    }
+
     cout << "\n========== OLD PATIENT REGISTRATION ==========" << endl;
     string oldpatientid;
     int foundpatient = -1;
@@ -547,24 +862,16 @@ do
     cout << "Enter Your Patient ID (e.g. P1001): ";
     cin >> oldpatientid;
 
-    for(int i = 0; i < totalpatients; i++)
-    {
-        if(patientids[i] == oldpatientid)
-        {
-            foundpatient = i;
-            break;
-        }
-    }
+    foundpatient = searchpatientrecursive(patientids, oldpatientid, 0, totalpatients);
 
     if(foundpatient != -1)
     {
         cout << "\nPatient Found Successfully!" << endl;
-        cout << "Patient ID: " << patientids[foundpatient] << endl;
-        cout << "Patient Name: " << patientnames[foundpatient] << endl;
-        cout << "Gender: " << patientgenders[foundpatient] << endl;
-        cout << "Age: " << patientages[foundpatient] << endl;
-        cout << "Previous Issue: " << patientissues[foundpatient] << endl;
-        cout << "Previous Department: " << patientdepartments[foundpatient] << endl;
+
+        // Pointer-based function displays the selected patient's record.
+        displaypatientdetails(patientnames, patientgenders, patientages,
+                             patientissues, patientdepartments, patientids,
+                             foundpatient);
 
         cin.ignore(10000, '\n');
         cout << "\n========== NEW VISIT REGISTRATION ==========" << endl;
@@ -622,6 +929,12 @@ do
             visittokens[totalvisits] = newtoken;
             visitstatuses[totalvisits] = "Waiting";
             totalvisits++;
+
+            savepatientdata(patientnames, patientgenders, patientages, patientissues,
+                            patientdepartments, patientstatuses, patientids, totalpatients,
+                            visitrecordids, visitpatientids, patientvisitissues,
+                            patientvisitdepartments, visittokens, visitstatuses,
+                            treatment, doctornotes, followup, totalvisits);
 
             cout << "\nNew Visit Registered Successfully!" << endl;
             cout << "Patient ID: " << patientids[foundpatient] << endl;
@@ -720,6 +1033,10 @@ do
         default:
             cout << "\nInvalid Choice!" << endl;
     }
+
+    // Keep doctor additions, updates, and removals for the next program run.
+    savedoctorrecords(doctornames, doctorids, doctorpasswords,
+                      doctordepartments, totaldoctors);
 
 } while(adminchoice != 6);
     }
@@ -963,6 +1280,12 @@ case 5:
             default:
                 cout << "Invalid Choice! Please Try Again." << endl;
         }
+
+        savepatientdata(patientnames, patientgenders, patientages, patientissues,
+                        patientdepartments, patientstatuses, patientids, totalpatients,
+                        visitrecordids, visitpatientids, patientvisitissues,
+                        patientvisitdepartments, visittokens, visitstatuses,
+                        treatment, doctornotes, followup, totalvisits);
     }
 
     break;
@@ -981,7 +1304,7 @@ case 5:
         case 7:
         {
             viewqueue(departments, patientvisitdepartments, visitstatuses,
-          totalvisits, averageconsultationtime, departmentqueue);
+                      totalvisits, averageconsultationtime);
             break;
         }
     }               // main switch(choice) ka end
@@ -1601,6 +1924,12 @@ patientstatuses[totalpatients] = "Waiting";
 
                 totalpatients++;
 
+                savepatientdata(patientnames, patientgenders, patientages, patientissues,
+                                patientdepartments, patientstatuses, patientids, totalpatients,
+                                visitrecordids, visitpatientids, patientvisitissues,
+                                patientvisitdepartments, visittokens, visitstatuses,
+                                treatment, doctornotes, followup, totalvisits);
+
                 // WAITING TIME
 
                 waitingpatients = patienttoken - 1;
@@ -1638,6 +1967,14 @@ patientstatuses[totalpatients] = "Waiting";
     }       // if(patientPending == true) ka end
 
     // main loop ends
+
+savepatientdata(patientnames, patientgenders, patientages, patientissues,
+                patientdepartments, patientstatuses, patientids, totalpatients,
+                visitrecordids, visitpatientids, patientvisitissues,
+                patientvisitdepartments, visittokens, visitstatuses,
+                treatment, doctornotes, followup, totalvisits);
+savedoctorrecords(doctornames, doctorids, doctorpasswords,
+                  doctordepartments, totaldoctors);
 
 return 0;
 }
