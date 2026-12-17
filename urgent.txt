@@ -1,0 +1,12 @@
+Cardiology|heart,chest,palpitations,heartbeat,cardiac,chest tightness,chest pressure,heart racing,heart pounding,heart flutter
+Dentistry|extreme pain,severe pain,unbearable
+Ophthalmology|severe eye pain,sudden vision loss,suddenly blind,chemical in eye,eye injury,flashes,floaters
+Orthopedics|severe injury,unable to walk,broken bone,open fracture,deformity,heavy bleeding,serious accident,severe swelling
+Dermatology|severe allergic reaction,face swelling,throat swelling,rapidly spreading rash,skin burns,chemical burn,severe skin infection
+ENT|difficulty breathing,difficulty swallowing,severe throat swelling,heavy nose bleeding,uncontrolled nosebleed,sudden hearing loss,foreign object stuck,severe ear bleeding
+Neurology|sudden weakness on one side,sudden confusion,seizure,sudden loss of balance,sudden difficulty speaking,sudden vision loss
+Gastroenterology|vomiting blood,blood in stool,black stool,severe abdominal pain,severe stomach pain,vomiting continuously,severe dehydration,swollen abdomen,abdominal bleeding
+Urology|unable to urinate,severe kidney pain,heavy blood in urine,high fever with chills,severe abdominal pain,blood clots in urine
+Psychiatry|severe mental distress
+Gynecology|heavy menstrual bleeding,severe pelvic pain,heavy vaginal bleeding,severe bleeding during pregnancy,pregnancy with severe abdominal pain
+General Medicine|unconscious,difficulty breathing,severe chest pain,seizure,stroke symptoms,severe bleeding,severe dehydration,confusion,severe headache
