@@ -755,19 +755,6 @@ cout << "7. View Department Queue Status" << endl;
     {
         case 1:
 
-            // CHECK PATIENT AND VISIT ARRAY CAPACITY
-            if(totalpatients >= 100)
-            {
-                cout << "Patient record limit reached!" << endl;
-                break;
-            }
-
-            if(totalvisits >= 100)
-            {
-                cout << "Visit record limit reached!" << endl;
-                break;
-            }
-
             cout << "Please Enter Your Full Name: ";
             cin.ignore();
             getline(cin, name);
@@ -1315,6 +1302,8 @@ case 5:
     if(patientPending == true)
     {
         recommendedDepartment = "";   // purane patient ki department clear karo
+        confirmedDepartment = "";      // purane patient ki confirmed department clear karo
+        patienttoken = 0;              // purane patient ka token reuse na ho
 
         // CARDIOLOGY
 
@@ -1771,16 +1760,26 @@ case 5:
             // DEPARTMENT REVIEW
 
             cout << "\n========== DEPARTMENT REVIEW ==========" << endl;
-            cout << "1. Confirm Recommended Department" << endl;
-            cout << "2. Change Department" << endl;
-            cout << "Enter your choice: ";
 
-            cin >> departmentchoice;
-
-            while(departmentchoice < 1 || departmentchoice > 2)
+            if(recommendedDepartment == "")
             {
-                cout << "Invalid choice! Enter 1 or 2: ";
+                cout << "No department was identified automatically." << endl;
+                cout << "Receptionist must select a department manually." << endl;
+                departmentchoice = 2;  // directly open manual department selection
+            }
+            else
+            {
+                cout << "1. Confirm Recommended Department" << endl;
+                cout << "2. Change Department" << endl;
+                cout << "Enter your choice: ";
+
                 cin >> departmentchoice;
+
+                while(departmentchoice < 1 || departmentchoice > 2)
+                {
+                    cout << "Invalid choice! Enter 1 or 2: ";
+                    cin >> departmentchoice;
+                }
             }
 
             switch(departmentchoice)
