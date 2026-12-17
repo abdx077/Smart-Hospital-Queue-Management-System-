@@ -5,7 +5,8 @@ using namespace std;
 
 
 
-void adddoctor(string doctornames[], string doctorids[],
+void adddoctor(string doctornames[], string
+     doctorids[],
                string doctorpasswords[], string doctordepartments[],
                int &totaldoctors)
 {
@@ -254,27 +255,34 @@ void removedoctor(string doctornames[], string doctorids[],
 }
 void viewqueue(string departments[], string visitdepartments[],
                string visitstatuses[], int totalvisits,
-               int averageconsultationtime)
+               int averageconsultationtime,
+               int departmentqueue[][2])
 {
     cout << "\n========== DEPARTMENT QUEUE STATUS ==========" << endl;
 
     for(int d = 0; d < 12; d++)
     {
-        int waitingcount = 0;
+        departmentqueue[d][0] = 0;
+        departmentqueue[d][1] = 0;
 
         for(int i = 0; i < totalvisits; i++)
         {
-            if(visitdepartments[i] == departments[d] &&
-               visitstatuses[i] == "Waiting")
+            if(visitdepartments[i] == departments[d])
             {
-                waitingcount++;
+                if(visitstatuses[i] == "Waiting")
+                    departmentqueue[d][0]++;
+
+                else if(visitstatuses[i] == "Completed")
+                    departmentqueue[d][1]++;
             }
         }
 
         cout << "\nDepartment: " << departments[d] << endl;
-        cout << "Waiting Patients: " << waitingcount << endl;
-        cout << "Estimated Waiting Time: "
-             << waitingcount * averageconsultationtime
+        cout << "Waiting: " << departmentqueue[d][0] << endl;
+        cout << "Completed: " << departmentqueue[d][1] << endl;
+
+        cout << "Waiting Time: "
+             << departmentqueue[d][0] * averageconsultationtime
              << " minutes" << endl;
     }
 }
@@ -388,7 +396,7 @@ int newdepartmentchoice;
 
 // DOCTOR RECORDS
 
-
+int departmentqueue[12][2] = {0};
 
 int totaldoctors = 2;
 
@@ -973,7 +981,7 @@ case 5:
         case 7:
         {
             viewqueue(departments, patientvisitdepartments, visitstatuses,
-                      totalvisits, averageconsultationtime);
+          totalvisits, averageconsultationtime, departmentqueue);
             break;
         }
     }               // main switch(choice) ka end
