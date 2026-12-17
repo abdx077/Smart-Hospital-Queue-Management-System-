@@ -1,0 +1,12 @@
+Cardiology|heart,chest,palpitations,heartbeat,cardiac,chest tightness,chest pressure,heart racing,heart pounding,heart flutter
+Dentistry|tooth,teeth,gum,dental,toothache
+Ophthalmology|eye,eyes,vision,blurry vision,blurred,eyesight,blindness,eye pain,itchy eyes,red eyes
+Orthopedics|bone,bones,joint,joints,fracture,back pain,knee,leg pain,arm pain,muscle,muscle pain,spasms,sprain
+Dermatology|skin,rash,itching,itchy,pimples,acne,allergy,skin infection,redness,eczema,boils,hives
+ENT|earache,ear pain,ear infection,hearing loss,hearing problem,ringing in ears,sore throat,throat pain,tonsils,runny nose,blocked nose,sinus,nasal congestion,hoarse voice
+Neurology|migraine,numbness,tingling,nerve pain,headache,seizure,dizziness,weakness
+Gastroenterology|acidity,heartburn,indigestion,constipation,diarrhea,abdominal pain,stomach cramps,bloating,gastric problem,acid reflux,digestive problem,ulcer
+Urology|kidney stone,kidney pain,urine problem,urination problem,burning urination,frequent urination,blood in urine,bladder pain,urinary infection,difficulty urinating,unable to urinate,severe kidney pain
+Psychiatry|anxiety,depression,stress,panic attack,sleep problem,insomnia,mood swings,excessive fear,emotional distress,mental health problem,hallucinations
+Gynecology|menstrual pain,period pain,irregular periods,missed periods,heavy menstrual bleeding,vaginal infection,pelvic pain,ovarian cyst,menopause,pregnancy-related problem,abnormal vaginal discharge,vaginal bleeding
+General Medicine|fever,flu,cough,cold,body pain,weakness,vomiting,diarrhea,stomach pain,nausea,infection,dizziness,fatigue
